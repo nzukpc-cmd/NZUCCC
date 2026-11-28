@@ -7,275 +7,81 @@
   <meta name="theme-color" content="#1f3a60" />
   <link rel="manifest" href="./manifest.json" />
   <style>
-    :root {
-      --navy: #1f3a60; --navy-dark: #162a46; --accent: #2f5d50;
-      --accent-soft: #eef5f2; --warn-soft: #fff8eb; --warn-border: #f0cf8b;
-      --bg-page: #f5f7fa; --bg-card: #fff; --text-main: #1f242b;
-      --text-sub: #545d6a; --border: #dfe5ee; --radius: 12px;
-      --shadow: 0 4px 16px rgba(22, 42, 70, .06);
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: "Pretendard", "Noto Sans KR", -apple-system, BlinkMacSystemFont, sans-serif; background: var(--bg-page); color: var(--text-main); line-height: 1.7; font-size: 16px; }
-    .site-header { background: linear-gradient(135deg, var(--navy), var(--navy-dark)); color: #fff; padding: 28px 20px; }
-    .header-inner, .section-nav-wrap, .container { max-width: 900px; margin-inline: auto; }
-    .site-brand { font-size: 1.75rem; font-weight: 800; }
-    .site-subtitle { font-size: 1.04rem; color: rgba(255,255,255,.92); }
-    .section-nav-wrap { margin-top: 18px; padding-inline: 16px; }
-    .section-nav { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 10px; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px; box-shadow: var(--shadow); }
-    .nav-btn, .origin-btn { background: var(--bg-page); color: var(--navy-dark); border: 2px solid transparent; border-radius: 10px; padding: 13px 10px; font-size: 1.04rem; font-weight: 800; cursor: pointer; text-align: center; font-family: inherit; transition: .15s ease; }
-    .nav-btn:hover, .origin-btn:hover { background: var(--accent-soft); border-color: var(--accent); }
-    .nav-btn.active { background: var(--navy); color: #fff; border-color: var(--navy-dark); }
-    .container { margin-top: 20px; margin-bottom: 48px; padding-inline: 16px; display: grid; gap: 20px; }
-    .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow); }
-    .card.is-hidden { display: none; }
-    .card h2 { font-size: 1.35rem; color: var(--navy-dark); margin-bottom: 14px; padding-bottom: 8px; border-bottom: 2px solid var(--bg-page); }
-    .card h3 { font-size: 1.1rem; color: var(--accent); margin: 16px 0 8px; }
-    .card p { margin-bottom: 10px; }
-    .bullet-list { padding-left: 20px; }
-    .bullet-list li { margin-bottom: 8px; }
-    .photo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 16px; }
-    .photo-card { background: var(--bg-page); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
-    .photo-card img { display: block; width: 100%; height: 220px; object-fit: cover; background: #e7edf3; }
-    .photo-caption { padding: 10px 14px; font-size: .96rem; font-weight: 700; color: var(--text-sub); }
-    .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 12px; }
-    .info-box { background: var(--bg-page); border-radius: 10px; padding: 16px; }
-    .info-label { display: block; font-size: .88rem; font-weight: 700; color: var(--accent); margin-bottom: 6px; }
-    .info-value { font-size: 1.02rem; font-weight: 600; }
-    .form-control { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; background: #fff; color: var(--text-main); font-size: 1rem; font-family: inherit; }
-    textarea.form-control { resize: vertical; min-height: 96px; }
-    .contact-box { background: var(--accent-soft); border: 1px solid #cfe2da; border-radius: 10px; padding: 18px; margin-top: 12px; }
-    .faq-list { display: grid; gap: 12px; margin-top: 10px; }
-    .faq-item { background: var(--bg-page); border-radius: 10px; padding: 14px 16px; }
-    .faq-q { font-weight: 700; color: var(--navy-dark); }
-    .faq-a { color: var(--text-main); font-size: .98rem; }
-    .origin-btn-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 12px; }
-    .origin-btn { border-color: #cbd5e1; }
-    .origin-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
-    .route-detail-card { background: var(--bg-page); border: 1px solid var(--border); border-radius: 12px; padding: 18px; margin-top: 14px; }
-    .route-summary-line { font-size: 1.08rem; font-weight: 800; color: var(--navy-dark); margin-bottom: 10px; }
-    .route-steps { padding-left: 20px; margin-bottom: 12px; }
-    .route-steps li { margin-bottom: 8px; }
-    .loop-box, .missed-box { border-radius: 10px; padding: 16px 18px; margin-top: 14px; }
-    .loop-box { background: var(--accent-soft); border: 1px solid #cfe2da; }
-    .missed-box { background: var(--warn-soft); border: 1px solid var(--warn-border); }
-    .map-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 14px; }
-    .btn-map { display: inline-block; background: var(--navy); color: #fff; text-decoration: none; font-weight: 700; font-size: .98rem; padding: 11px 18px; border-radius: 8px; border: 0; cursor: pointer; }
-    .btn-map:hover { background: var(--navy-dark); }
-    .schedule-table-wrap { overflow-x: auto; margin-top: 10px; }
-    .schedule-table { width: 100%; border-collapse: collapse; min-width: 460px; background: #fff; }
-    .schedule-table th, .schedule-table td { border: 1px solid var(--border); padding: 9px 12px; text-align: left; }
-    .schedule-table th { background: #e8eef5; color: var(--navy-dark); }
-    .schedule-table caption { text-align: left; font-weight: 800; color: var(--navy-dark); padding: 8px 0; }
-    .schedule-note { font-size: .92rem; color: var(--text-sub); margin-top: 10px; }
-    .map-frame-wrap { margin-top: 16px; border-radius: 10px; overflow: hidden; border: 1px solid var(--border); }
-    .map-frame-wrap iframe { display: block; width: 100%; height: 340px; border: 0; }
-    .site-footer { text-align: center; color: var(--text-sub); font-size: .9rem; padding: 0 16px 32px; }
-    @media (max-width: 600px) { .site-brand { font-size: 1.45rem; } .card { padding: 18px; } }
+    :root{--navy:#1f3a60;--navy-dark:#162a46;--accent:#2f5d50;--accent-soft:#eef5f2;--warn-soft:#fff8eb;--warn-border:#f0cf8b;--bg-page:#f5f7fa;--bg-card:#fff;--text-main:#1f242b;--text-sub:#545d6a;--border:#dfe5ee;--radius:12px;--shadow:0 4px 16px rgba(22,42,70,.06)}
+    *{box-sizing:border-box;margin:0;padding:0}body{font-family:"Pretendard","Noto Sans KR",-apple-system,BlinkMacSystemFont,sans-serif;background:var(--bg-page);color:var(--text-main);line-height:1.7;font-size:16px}
+    .site-header{background:linear-gradient(135deg,var(--navy),var(--navy-dark));color:#fff;padding:28px 20px}.header-inner,.section-nav-wrap,.container{max-width:900px;margin-inline:auto}.site-brand{font-size:1.75rem;font-weight:800}.site-subtitle{font-size:1.04rem;color:rgba(255,255,255,.92)}
+    .section-nav-wrap{margin-top:18px;padding-inline:16px}.section-nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:12px;box-shadow:var(--shadow)}
+    .nav-btn,.origin-btn,.direction-btn{background:var(--bg-page);color:var(--navy-dark);border:2px solid #cbd5e1;border-radius:10px;padding:12px 10px;font-size:1rem;font-weight:800;cursor:pointer;font-family:inherit}.nav-btn.active,.origin-btn.active,.direction-btn.active{background:var(--navy);color:#fff;border-color:var(--navy-dark)}
+    .container{margin-top:20px;margin-bottom:48px;padding-inline:16px;display:grid;gap:20px}.card{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow)}.card.is-hidden{display:none}.card h2{font-size:1.35rem;color:var(--navy-dark);margin-bottom:14px;padding-bottom:8px;border-bottom:2px solid var(--bg-page)}.card h3{font-size:1.1rem;color:var(--accent);margin:16px 0 8px}.card p{margin-bottom:10px}.bullet-list{padding-left:20px}.bullet-list li{margin-bottom:8px}
+    .photo-grid,.info-grid,.origin-btn-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:12px}.photo-card,.info-box,.faq-item{background:var(--bg-page);border-radius:10px;overflow:hidden}.photo-card{border:1px solid var(--border)}.photo-card img{display:block;width:100%;height:220px;object-fit:cover}.photo-caption{padding:10px 14px;font-weight:700;color:var(--text-sub)}.info-box{padding:16px}.info-label{display:block;font-size:.88rem;font-weight:700;color:var(--accent);margin-bottom:6px}.info-value{font-weight:600}.form-control{width:100%;padding:10px 12px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;color:var(--text-main);font:inherit}textarea.form-control{resize:vertical;min-height:96px}.contact-box,.loop-box{background:var(--accent-soft);border:1px solid #cfe2da;border-radius:10px;padding:18px;margin-top:12px}.faq-list{display:grid;gap:12px;margin-top:10px}.faq-item{padding:14px 16px}.faq-q{font-weight:700;color:var(--navy-dark)}.faq-a{font-size:.98rem}
+    .origin-btn-grid{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.direction-switch{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.route-detail-card{background:var(--bg-page);border:1px solid var(--border);border-radius:12px;padding:18px;margin-top:14px}.route-summary-line{font-size:1.08rem;font-weight:800;color:var(--navy-dark);margin-bottom:10px}.route-option{background:#fff;border:1px solid var(--border);border-radius:10px;padding:14px;margin-top:12px}.route-option h4{color:var(--accent);margin-bottom:6px}.route-option ol{padding-left:20px}.route-option li{margin-bottom:5px}.planner-controls{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-top:14px}.planner-controls label{font-weight:700;color:var(--navy-dark)}.planner-controls input{display:block;min-width:170px;margin-top:4px}.btn-map{display:inline-block;background:var(--navy);color:#fff;text-decoration:none;font-weight:700;padding:10px 16px;border:0;border-radius:8px;cursor:pointer;font:inherit}.btn-map:hover{background:var(--navy-dark)}.map-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px}.missed-box{background:var(--warn-soft);border:1px solid var(--warn-border);border-radius:10px;padding:16px 18px;margin-top:14px}
+    .schedule-table-wrap{overflow-x:auto;margin-top:10px}.schedule-table{width:100%;border-collapse:collapse;min-width:460px;background:#fff}.schedule-table th,.schedule-table td{border:1px solid var(--border);padding:9px 12px;text-align:left}.schedule-table th{background:#e8eef5;color:var(--navy-dark)}.schedule-table caption{text-align:left;font-weight:800;color:var(--navy-dark);padding:8px 0}.schedule-note{font-size:.92rem;color:var(--text-sub);margin-top:10px}.site-footer{text-align:center;color:var(--text-sub);font-size:.9rem;padding:0 16px 32px}
+    @media(max-width:600px){.site-brand{font-size:1.45rem}.card{padding:18px}.planner-controls input{width:100%}}
   </style>
 </head>
 <body>
   <header class="site-header"><div class="header-inner"><div class="site-brand">NZUCCC</div><div class="site-subtitle">교회연합 · 뉴질랜드 노인 사랑방 (연합주간센터 · 주바라기 사랑방)</div></div></header>
-  <div class="section-nav-wrap">
-    <nav class="section-nav" aria-label="주요 섹션 선택">
-      <button type="button" class="nav-btn active" data-target="sec-about">사랑방 안내</button>
-      <button type="button" class="nav-btn" data-target="sec-notice">모임·준비물</button>
-      <button type="button" class="nav-btn" data-target="sec-apply">온라인 신청</button>
-      <button type="button" class="nav-btn" data-target="sec-contact">문의·FAQ</button>
-      <button type="button" class="nav-btn" data-target="sec-location">버스·구글맵</button>
-      <button type="button" class="nav-btn" data-target="all">전체 보기</button>
-    </nav>
-  </div>
+  <div class="section-nav-wrap"><nav class="section-nav" aria-label="주요 섹션 선택">
+    <button type="button" class="nav-btn active" data-target="sec-about">사랑방 안내</button><button type="button" class="nav-btn" data-target="sec-notice">모임·준비물</button><button type="button" class="nav-btn" data-target="sec-apply">온라인 신청</button><button type="button" class="nav-btn" data-target="sec-contact">문의·FAQ</button><button type="button" class="nav-btn" data-target="sec-location">버스·셔틀·구글맵</button><button type="button" class="nav-btn" data-target="all">전체 보기</button>
+  </nav></div>
   <main class="container">
-    <section id="sec-about" class="card" aria-labelledby="about-title">
-      <h2 id="about-title">사랑방 안내</h2>
+    <section id="sec-about" class="card" aria-labelledby="about-title"><h2 id="about-title">사랑방 안내</h2>
       <p>뉴질랜드 어르신들이 함께 모여 교제하고 따뜻한 시간을 나누는 사랑방 공간입니다. <strong>뉴질랜드 연합주간센터(연합 데이 프로그램)</strong>와 <strong>주바라기 사랑방</strong>은 치매(디멘시아)를 가지고 살아가는 어르신들과 그 가족, 지역 어르신들이 서로 돌보고 교제하며 정서적 안정과 기쁨을 나누는 연합 공동체입니다.</p>
-      <ul class="bullet-list">
-        <li><strong>연합 데이 프로그램:</strong> 어르신들이 정기적으로 모여 교제하고 함께 참여하는 주간 돌봄·교제 모임</li>
-        <li><strong>어르신 및 가족 지원:</strong> 인지·정서 돌봄과 가족 간 소통·지지, 뉴질랜드 내 돌봄·복지 정보 안내</li>
-        <li><strong>교회연합 및 봉사 협력:</strong> 지역 교회와 봉사자가 함께 섬기는 따뜻한 나눔의 자리</li>
-      </ul>
-      <div class="photo-grid">
-        <figure class="photo-card"><img id="img-sarangbang-open" alt="사랑방 오픈 모습" /><figcaption class="photo-caption">사랑방 오픈</figcaption></figure>
-        <figure class="photo-card"><img id="img-sarangbang" alt="사랑방 모임 모습" /><figcaption class="photo-caption">사랑방</figcaption></figure>
-      </div>
+      <ul class="bullet-list"><li><strong>연합 데이 프로그램:</strong> 어르신들이 정기적으로 모여 교제하고 함께 참여하는 주간 돌봄·교제 모임</li><li><strong>어르신 및 가족 지원:</strong> 인지·정서 돌봄과 가족 간 소통·지지, 뉴질랜드 내 돌봄·복지 정보 안내</li><li><strong>교회연합 및 봉사 협력:</strong> 지역 교회와 봉사자가 함께 섬기는 따뜻한 나눔의 자리</li></ul>
+      <div class="photo-grid"><figure class="photo-card"><img id="img-sarangbang-open" alt="사랑방 오픈 모습" /><figcaption class="photo-caption">사랑방 오픈</figcaption></figure><figure class="photo-card"><img id="img-sarangbang" alt="사랑방 모임 모습" /><figcaption class="photo-caption">사랑방</figcaption></figure></div>
     </section>
-
-    <section id="sec-notice" class="card is-hidden" aria-labelledby="notice-title">
-      <h2 id="notice-title">모임 및 공지</h2>
-      <div class="info-grid">
-        <div class="info-box"><span class="info-label">모임 일시</span><div class="info-value">매월 1·3째주 격주 월요일<br />오전 10:30 ~ 오후 2:00</div></div>
-        <div class="info-box"><span class="info-label">모임 장소</span><div class="info-value">Saint Aidans<br />97 Onewa Road, Northcote, Auckland</div></div>
-        <div class="info-box"><span class="info-label">참여 대상</span><div class="info-value">뉴질랜드 거주 한인 어르신 및 가족,<br />돌봄·봉사 희망자</div></div>
-      </div>
-      <h3>사전 문의 및 방문 안내</h3>
-      <p>원활한 좌석·식사 준비와 돌봄·차량 지원 안내를 위해 참석 전 사전 문의 및 신청을 부탁드립니다. 공휴일 또는 계절 일정에 따라 모임 날짜가 조정될 수 있으니 방문 전 일정을 확인해 주세요.</p>
-      <ul class="bullet-list">
-        <li><strong>준비물 및 복장:</strong> 편안한 복장과 실내 이동에 편한 신발, 개인 물통 및 당일 필요한 상비약을 지참해 주세요.</li>
-        <li><strong>주차 및 현장 진입:</strong> 현장 주차 및 차량 하차 동선은 방문 전 운영진에게 문의해 주세요.</li>
-      </ul>
+    <section id="sec-notice" class="card is-hidden" aria-labelledby="notice-title"><h2 id="notice-title">모임 및 공지</h2><div class="info-grid">
+      <div class="info-box"><span class="info-label">모임 일시</span><div class="info-value">매월 1·3째주 격주 월요일<br>오전 10:30 ~ 오후 2:00</div></div><div class="info-box"><span class="info-label">모임 장소</span><div class="info-value">Saint Aidans<br>97 Onewa Road, Northcote, Auckland</div></div><div class="info-box"><span class="info-label">참여 대상</span><div class="info-value">뉴질랜드 거주 한인 어르신 및 가족, 돌봄·봉사 희망자</div></div></div>
+      <h3>사전 문의 및 방문 안내</h3><p>좌석·식사 준비와 돌봄·차량 지원 안내를 위해 참석 전 문의 및 신청을 부탁드립니다. 공휴일 또는 계절 일정에 따라 날짜가 조정될 수 있으니 방문 전 확인해 주세요.</p><ul class="bullet-list"><li><strong>준비물:</strong> 편안한 복장과 실내 이동에 편한 신발, 개인 물통 및 필요한 상비약</li><li><strong>주차:</strong> 현장 주차 및 드롭오프 동선은 운영진에게 문의해 주세요.</li></ul>
     </section>
-
-    <section id="sec-apply" class="card is-hidden" aria-labelledby="apply-title">
-      <h2 id="apply-title">사랑방 참가 문의 및 온라인 신청</h2>
-      <p>참여 신청이나 궁금한 점을 입력해 주세요. 입력한 내용을 화면에서 확인할 수 있으며, 필요하면 담당자에게 전화·문자 또는 이메일로 보내 주세요.</p>
-      <form id="sarangbang-form">
-        <div class="info-grid">
-          <div class="info-box"><label for="applicant-name" class="info-label">성함 *</label><input id="applicant-name" name="name" type="text" required placeholder="예: 홍길동" class="form-control" /></div>
-          <div class="info-box"><label for="applicant-phone" class="info-label">연락처 *</label><input id="applicant-phone" name="phone" type="tel" required placeholder="예: 021-000-0000" class="form-control" /></div>
-          <div class="info-box"><label for="applicant-type" class="info-label">참여 구분</label><select id="applicant-type" name="type" class="form-control"><option value="어르신 참여">어르신 참여</option><option value="가족 함께 참여">가족 함께 참여</option><option value="봉사자 지원">봉사자 지원</option><option value="일반 문의">일반 문의</option></select></div>
-        </div>
-        <div class="info-box" style="margin-top:14px"><label for="applicant-message" class="info-label">참가 희망 일정 및 문의 내용</label><textarea id="applicant-message" name="message" placeholder="참여 희망 날짜, 차량 지원 필요 여부, 식사 참고사항이나 문의 내용을 적어 주세요." class="form-control"></textarea></div>
-        <div class="map-actions"><button type="submit" class="btn-map">신청 내용 확인하기</button></div>
-      </form>
-      <div id="form-result" class="contact-box" style="display:none"></div>
+    <section id="sec-apply" class="card is-hidden" aria-labelledby="apply-title"><h2 id="apply-title">사랑방 참가 문의 및 온라인 신청</h2><p>내용을 입력하면 화면에서 확인할 수 있습니다. 온라인 양식은 서버로 전송되지 않으므로 전화나 이메일로 접수해 주세요.</p>
+      <form id="sarangbang-form"><div class="info-grid"><div class="info-box"><label for="applicant-name" class="info-label">성함 *</label><input id="applicant-name" name="name" required class="form-control" placeholder="예: 홍길동"></div><div class="info-box"><label for="applicant-phone" class="info-label">연락처 *</label><input id="applicant-phone" name="phone" type="tel" required class="form-control" placeholder="예: 021-000-0000"></div><div class="info-box"><label for="applicant-type" class="info-label">참여 구분</label><select id="applicant-type" name="type" class="form-control"><option>어르신 참여</option><option>가족 함께 참여</option><option>봉사자 지원</option><option>일반 문의</option></select></div></div><div class="info-box" style="margin-top:14px"><label for="applicant-message" class="info-label">희망 일정 및 문의</label><textarea id="applicant-message" name="message" class="form-control" placeholder="희망 날짜, 픽업 지역, 문의 내용을 적어 주세요."></textarea></div><div class="map-actions"><button class="btn-map" type="submit">신청 내용 확인하기</button></div></form><div id="form-result" class="contact-box" style="display:none"></div>
     </section>
-
-    <section id="sec-contact" class="card is-hidden" aria-labelledby="contact-title">
-      <h2 id="contact-title">문의 및 자주 묻는 질문</h2>
-      <p>참여 신청 및 프로그램·봉사 문의는 아래 운영진에게 연락해 주세요.</p>
-      <div class="contact-box"><p><strong>담당자:</strong> 최미경</p><p><strong>전화 / 문자:</strong> <a href="tel:0228508275">022-850-8275</a></p><p><strong>이메일:</strong> <a href="mailto:nzukpc@gmail.com">nzukpc@gmail.com</a></p></div>
-      <h3>자주 묻는 질문</h3>
-      <div class="faq-list">
-        <div class="faq-item"><div class="faq-q">Q. 처음 방문할 때도 미리 연락해야 하나요?</div><div class="faq-a">네, 좌석과 다과·식사 준비 및 돌봄 안내를 위해 방문 전 사전 연락을 부탁드립니다.</div></div>
-        <div class="faq-item"><div class="faq-q">Q. 가족이나 보호자도 함께 갈 수 있나요?</div><div class="faq-a">네, 어르신과 함께 오시는 가족·보호자분들의 참여와 교제도 환영합니다.</div></div>
-        <div class="faq-item"><div class="faq-q">Q. 봉사자로 참여하려면 어떻게 하나요?</div><div class="faq-a">온라인 신청에서 봉사자 지원을 선택하거나 최미경님(022-850-8275)에게 문의해 주세요.</div></div>
+    <section id="sec-contact" class="card is-hidden" aria-labelledby="contact-title"><h2 id="contact-title">문의 및 자주 묻는 질문</h2><p>참여 신청 및 프로그램·봉사 문의는 아래 운영진에게 연락해 주세요.</p><div class="contact-box"><p><strong>담당자:</strong> 최미경</p><p><strong>전화 / 문자:</strong> <a href="tel:0228508275">022-850-8275</a></p><p><strong>이메일:</strong> <a href="mailto:nzukpc@gmail.com">nzukpc@gmail.com</a></p></div><h3>자주 묻는 질문</h3><div class="faq-list"><div class="faq-item"><div class="faq-q">Q. 처음 방문할 때도 미리 연락해야 하나요?</div><div class="faq-a">좌석과 식사 준비를 위해 사전 연락을 부탁드립니다.</div></div><div class="faq-item"><div class="faq-q">Q. 가족이나 보호자도 함께 갈 수 있나요?</div><div class="faq-a">네, 가족·보호자분들의 참여도 환영합니다.</div></div><div class="faq-item"><div class="faq-q">Q. 봉사자로 참여하려면 어떻게 하나요?</div><div class="faq-a">온라인 신청에서 봉사자 지원을 선택하거나 담당자에게 문의해 주세요.</div></div></div></section>
+    <section id="sec-location" class="card is-hidden" aria-labelledby="location-title">
+      <h2 id="location-title">대중교통 및 셔틀버스 안내</h2>
+      <p>센터: <strong>Saint Aidans, 97 Onewa Road, Northcote, Auckland 0627</strong>. 지역을 선택하고 <strong>센터로 올 때 / 센터에서 귀가할 때</strong>를 선택하세요. AT Journey Planner에서 선택한 월요일의 실제 운행편을 확인하고 버스·기차·환승 시각을 확인할 수 있습니다. 아래 경로는 계획기에서 비교할 출발·환승 지점 안내이며, 고정 시간표가 아닙니다.</p>
+      <h3>지역 선택</h3><div class="origin-btn-grid" role="group" aria-label="출발 지역">
+        <button type="button" class="origin-btn active" data-area="glenfield">글랜필드</button><button type="button" class="origin-btn" data-area="albany">올버니</button><button type="button" class="origin-btn" data-area="brownsbay">브라운스베이</button><button type="button" class="origin-btn" data-area="mairangibay">마이랑이베이</button><button type="button" class="origin-btn" data-area="milford">밀포드</button><button type="button" class="origin-btn" data-area="takapuna">타카푸나</button>
       </div>
-    </section>
+      <div class="direction-switch" role="group" aria-label="이동 방향"><button type="button" class="direction-btn active" data-direction="in">센터로 올 때</button><button type="button" class="direction-btn" data-direction="out">센터에서 귀가할 때</button></div>
+      <div class="planner-controls"><label>이동 날짜 (다음 월요일)<input id="journey-date" class="form-control" type="date"></label><label>출발 또는 도착 희망 시각<input id="journey-time" class="form-control" type="time" value="09:00"></label><a id="at-planner-link" class="btn-map" href="https://at.govt.nz/bus-train-ferry/journey-planner/" target="_blank" rel="noopener noreferrer">AT Journey Planner 열기</a></div>
+      <div id="transit-routes" class="route-detail-card" aria-live="polite"></div>
+      <div class="missed-box"><strong>시각 확인이 중요합니다:</strong> 운행편은 요일·학기·공사·서비스 변경에 따라 달라집니다. 출발 정류장, 승차 시각, 환승 정류장/역, 환승 후 노선과 하차 정류장을 AT Journey Planner에서 선택한 날짜·시간으로 확인하세요. 온라인 계획기 링크는 공식 AT 계획기로 연결됩니다.</div>
 
-    <section id="sec-location" class="card is-hidden" aria-labelledby="bus-title">
-      <h2 id="bus-title">셔틀 픽업 및 귀가 시간표</h2>
-      <p>센터 주소는 <strong>Saint Aidans, 97 Onewa Road, Northcote, Auckland 0627</strong>입니다. 등원은 아래 순서로 픽업하여 오전 10:30 센터 도착, 귀가는 오후 1:30 센터에서 출발해 같은 정류장을 역순으로 방문합니다.</p>
-      <div class="origin-btn-grid" role="tablist" aria-label="셔틀 일정 선택">
-        <button type="button" class="origin-btn active" data-origin="shuttle-in">등원 셔틀 시간표</button>
-        <button type="button" class="origin-btn" data-origin="shuttle-out">귀가 셔틀 시간표</button>
-        <button type="button" class="origin-btn" data-origin="britomart">대중교통 경로</button>
-      </div>
-      <div id="route-detail" class="route-detail-card" aria-live="polite"></div>
-
-      <div class="loop-box">
-        <h3>등원 셔틀 · 오전 10:30 센터 도착</h3>
-        <div class="schedule-table-wrap"><table class="schedule-table">
-          <caption>픽업 순서와 예정 시각</caption>
-          <thead><tr><th scope="col">순서</th><th scope="col">픽업 장소</th><th scope="col">예정 시각</th></tr></thead>
-          <tbody>
-            <tr><td>1</td><td>글랜필드 (Glenfield)</td><td>오전 9:20</td></tr>
-            <tr><td>2</td><td>올버니 (Albany)</td><td>오전 9:30</td></tr>
-            <tr><td>3</td><td>브라운스베이 (Browns Bay)</td><td>오전 9:45</td></tr>
-            <tr><td>4</td><td>마이랑이베이 (Mairangi Bay)</td><td>오전 9:55</td></tr>
-            <tr><td>5</td><td>밀포드 (Milford)</td><td>오전 10:10</td></tr>
-            <tr><td>6</td><td>타카푸나 (Takapuna)</td><td>오전 10:20</td></tr>
-            <tr><td>도착</td><td>Saint Aidans 센터</td><td>오전 10:30</td></tr>
-          </tbody>
-        </table></div>
-      </div>
-
-      <div class="loop-box">
-        <h3>귀가 셔틀 · 오후 1:30 센터 출발</h3>
-        <div class="schedule-table-wrap"><table class="schedule-table">
-          <caption>등원 코스 역순으로 하차</caption>
-          <thead><tr><th scope="col">순서</th><th scope="col">하차 장소</th><th scope="col">예정 시각</th></tr></thead>
-          <tbody>
-            <tr><td>출발</td><td>Saint Aidans 센터</td><td>오후 1:30</td></tr>
-            <tr><td>1</td><td>타카푸나 (Takapuna)</td><td>오후 1:45</td></tr>
-            <tr><td>2</td><td>밀포드 (Milford)</td><td>오후 1:55</td></tr>
-            <tr><td>3</td><td>마이랑이베이 (Mairangi Bay)</td><td>오후 2:10</td></tr>
-            <tr><td>4</td><td>브라운스베이 (Browns Bay)</td><td>오후 2:20</td></tr>
-            <tr><td>5</td><td>올버니 (Albany)</td><td>오후 2:35</td></tr>
-            <tr><td>6</td><td>글랜필드 (Glenfield)</td><td>오후 2:50</td></tr>
-          </tbody>
-        </table></div>
-      </div>
-      <p class="schedule-note"><strong>안내:</strong> 위 정류장별 시각은 안내용 예상 시간이며 교통 상황과 탑승자 위치에 따라 달라질 수 있습니다. 정확한 탑승 장소와 픽업 시각은 이용 전 운영진에게 확인해 주세요.</p>
-
-      <div class="missed-box"><h3>셔틀 이용 및 문의</h3><ul class="bullet-list"><li>셔틀 이용은 사전 신청이 필요합니다. 신청 시 픽업 장소와 연락처를 알려 주세요.</li><li>지연 또는 탑승 장소 변경 시 담당자 <strong>최미경(<a href="tel:0228508275">022-850-8275</a>)</strong>에게 전화나 문자로 알려 주세요.</li></ul></div>
-      <div class="map-actions">
-        <a id="btn-origin-map" class="btn-map" href="https://www.google.com/maps/dir/Glenfield,+Auckland/Albany,+Auckland/Browns+Bay,+Auckland/Mairangi+Bay,+Auckland/Milford,+Auckland/Takapuna,+Auckland/97+Onewa+Road,+Northcote,+Auckland" target="_blank" rel="noopener noreferrer">셔틀 전체 코스 구글맵</a>
-        <a class="btn-map" href="https://at.govt.nz/bus-train-ferry/timetables" target="_blank" rel="noopener noreferrer">AT 버스 시간표 확인</a>
-      </div>
-      <div class="map-frame-wrap"><iframe title="97 Onewa Road, Northcote, Auckland 구글 지도" src="https://www.google.com/maps?q=97+Onewa+Road,+Northcote,+Auckland&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+      <h2 style="margin-top:24px">셔틀버스 픽업 및 귀가 시간표</h2><p>아래 셔틀 코스와 예정 시각은 앞서 정한 안을 유지했습니다. 실제 탑승 장소와 시각은 운영진 확인이 필요합니다.</p>
+      <div class="loop-box"><h3>등원 셔틀 · 오전 10:30 센터 도착</h3><div class="schedule-table-wrap"><table class="schedule-table"><caption>픽업 순서와 예정 시각</caption><thead><tr><th>순서</th><th>픽업 장소</th><th>예정 시각</th></tr></thead><tbody><tr><td>1</td><td>글랜필드 (Glenfield)</td><td>오전 9:20</td></tr><tr><td>2</td><td>올버니 (Albany)</td><td>오전 9:30</td></tr><tr><td>3</td><td>브라운스베이 (Browns Bay)</td><td>오전 9:45</td></tr><tr><td>4</td><td>마이랑이베이 (Mairangi Bay)</td><td>오전 9:55</td></tr><tr><td>5</td><td>밀포드 (Milford)</td><td>오전 10:10</td></tr><tr><td>6</td><td>타카푸나 (Takapuna)</td><td>오전 10:20</td></tr><tr><td>도착</td><td>Saint Aidans 센터</td><td>오전 10:30</td></tr></tbody></table></div></div>
+      <div class="loop-box"><h3>귀가 셔틀 · 오후 1:30 센터 출발</h3><div class="schedule-table-wrap"><table class="schedule-table"><caption>등원 코스 역순으로 하차</caption><thead><tr><th>순서</th><th>하차 장소</th><th>예정 시각</th></tr></thead><tbody><tr><td>출발</td><td>Saint Aidans 센터</td><td>오후 1:30</td></tr><tr><td>1</td><td>타카푸나 (Takapuna)</td><td>오후 1:45</td></tr><tr><td>2</td><td>밀포드 (Milford)</td><td>오후 1:55</td></tr><tr><td>3</td><td>마이랑이베이 (Mairangi Bay)</td><td>오후 2:10</td></tr><tr><td>4</td><td>브라운스베이 (Browns Bay)</td><td>오후 2:20</td></tr><tr><td>5</td><td>올버니 (Albany)</td><td>오후 2:35</td></tr><tr><td>6</td><td>글랜필드 (Glenfield)</td><td>오후 2:50</td></tr></tbody></table></div></div>
+      <p class="schedule-note">셔틀 시각은 안내용 예정 시각이며 교통 상황과 탑승자 위치에 따라 변동될 수 있습니다. 사전 예약 및 정확한 승차 지점은 담당자에게 확인해 주세요.</p>
+      <div class="map-actions"><a id="google-route-link" class="btn-map" href="https://www.google.com/maps/dir/Glenfield,+Auckland/97+Onewa+Road,+Northcote,+Auckland" target="_blank" rel="noopener noreferrer">선택 지역 구글맵 경로</a><a class="btn-map" href="https://at.govt.nz/bus-train-ferry/journey-planner/" target="_blank" rel="noopener noreferrer">AT Journey Planner</a></div>
+      <div class="map-frame-wrap"><iframe title="97 Onewa Road, Northcote 지도" src="https://www.google.com/maps?q=97+Onewa+Road,+Northcote,+Auckland&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" style="width:100%;height:340px;border:0"></iframe></div>
     </section>
   </main>
   <footer class="site-footer">NZUCCC · 교회연합 · 뉴질랜드 노인 사랑방</footer>
-
   <script>
-    const openImg = document.getElementById("img-sarangbang-open");
-    const mainImg = document.getElementById("img-sarangbang");
-    if (openImg) openImg.src = encodeURI("./사랑방 오픈.jpg");
-    if (mainImg) mainImg.src = encodeURI("./사랑방.jpg");
-
-    const navButtons = document.querySelectorAll(".nav-btn");
-    const sections = document.querySelectorAll("main .card");
-    navButtons.forEach((btn) => btn.addEventListener("click", () => {
-      const target = btn.dataset.target;
-      navButtons.forEach((item) => item.classList.remove("active"));
-      btn.classList.add("active");
-      sections.forEach((section) => section.classList.toggle("is-hidden", target !== "all" && section.id !== target));
-    }));
-
-    const form = document.getElementById("sarangbang-form");
-    const formResult = document.getElementById("form-result");
-    form.addEventListener("submit", (event) => {
-      event.preventDefault();
-      const data = new FormData(form);
-      const escapeText = (value) => String(value || "").replace(/[&<>\"]/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;" }[char]));
-      formResult.innerHTML = "<strong>신청 내용 확인</strong><br>성함: " + escapeText(data.get("name")) +
-        "<br>연락처: " + escapeText(data.get("phone")) + "<br>참여 구분: " + escapeText(data.get("type")) +
-        "<br>문의 내용: " + escapeText(data.get("message") || "없음") +
-        "<br><br>접수는 전화 <a href=\"tel:0228508275\">022-850-8275</a> 또는 <a href=\"mailto:nzukpc@gmail.com\">이메일</a>로 부탁드립니다.";
-      formResult.style.display = "block";
-    });
-
-    const destination = "97 Onewa Road, Northcote, Auckland";
-    const shuttleIn = [
-      "오전 9:20 · 글랜필드 픽업",
-      "오전 9:30 · 올버니 픽업",
-      "오전 9:45 · 브라운스베이 픽업",
-      "오전 9:55 · 마이랑이베이 픽업",
-      "오전 10:10 · 밀포드 픽업",
-      "오전 10:20 · 타카푸나 픽업",
-      "오전 10:30 · Saint Aidans 센터 도착"
-    ];
-    const shuttleOut = [
-      "오후 1:30 · Saint Aidans 센터 출발",
-      "오후 1:45 · 타카푸나 하차",
-      "오후 1:55 · 밀포드 하차",
-      "오후 2:10 · 마이랑이베이 하차",
-      "오후 2:20 · 브라운스베이 하차",
-      "오후 2:35 · 올버니 하차",
-      "오후 2:50 · 글랜필드 하차"
-    ];
-    const routeGuides = {
-      "shuttle-in": { title: "등원 셔틀 · 센터 오전 10:30 도착", steps: shuttleIn, origin: "Glenfield, Auckland" },
-      "shuttle-out": { title: "귀가 셔틀 · 센터 오후 1:30 출발", steps: shuttleOut, origin: "97 Onewa Road, Northcote, Auckland" },
-      britomart: { title: "대중교통 경로 · 브리토마트 출발", steps: ["출발 전 AT 또는 Google Maps에서 당일 운행 시간과 환승을 확인해 주세요.", "도착지는 Saint Aidans, 97 Onewa Road, Northcote입니다."], origin: "Britomart, Auckland" }
+    const imageOpen=document.getElementById('img-sarangbang-open');const imageMain=document.getElementById('img-sarangbang');if(imageOpen)imageOpen.src=encodeURI('./사랑방 오픈.jpg');if(imageMain)imageMain.src=encodeURI('./사랑방.jpg');
+    const navButtons=document.querySelectorAll('.nav-btn');const sections=document.querySelectorAll('main .card');navButtons.forEach(button=>button.addEventListener('click',()=>{navButtons.forEach(item=>item.classList.remove('active'));button.classList.add('active');sections.forEach(section=>section.classList.toggle('is-hidden',button.dataset.target!=='all'&&section.id!==button.dataset.target));}));
+    const form=document.getElementById('sarangbang-form');form.addEventListener('submit',event=>{event.preventDefault();const values=new FormData(form);const clean=value=>String(value||'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));const result=document.getElementById('form-result');result.innerHTML='<strong>신청 내용 확인</strong><br>성함: '+clean(values.get('name'))+'<br>연락처: '+clean(values.get('phone'))+'<br>구분: '+clean(values.get('type'))+'<br>문의: '+clean(values.get('message'))+'<br><br>접수는 전화 <a href="tel:0228508275">022-850-8275</a> 또는 <a href="mailto:nzukpc@gmail.com">이메일</a>로 부탁드립니다.';result.style.display='block';});
+    const areas={
+      glenfield:{name:'글랜필드',origin:'Glenfield, Auckland',least:['Glenfield의 가까운 AT 버스 정류장에서 출발하는 Onewa Road 방향 직행편이 운행되는지 확인','직행이 없으면 Northcote/Akoranga 등 AT가 제시하는 환승 지점에서 Onewa Road 방면 버스로 환승','Onewa Road의 Saint Aidans에 가장 가까운 AT 정류장에서 하차 후 도보'],fast:['Glenfield Mall 또는 출발지에서 가장 가까운 정류장을 지정해 AT 결과의 총 소요시간이 가장 짧은 편 비교','AT가 표시한 버스 노선과 환승 정류장/정류장 번호를 따라 이동','Northcote College/Onewa Road 인근 하차 정류장과 마지막 도보 확인']},
+      albany:{name:'올버니',origin:'Albany Bus Station, Auckland',least:['Albany Bus Station에서 출발하는 Northern Express(NX) 등 AT 운행편 확인','AT 결과에서 Smales Farm 또는 Akoranga 등 표시된 Busway 정류장에서 하차·환승','Onewa Road/Northcote 방면 버스로 환승하고 Saint Aidans 인근 정류장에서 하차'],fast:['Albany Bus Station 또는 가장 가까운 출발 정류장에서 출발','AT Journey Planner에서 도착 희망시각 기준 총 소요시간이 가장 짧은 결과 선택','화면에 나온 Busway 환승역, 연결 버스 승차시각·노선, Onewa Road 하차 정류장 확인']},
+      brownsbay:{name:'브라운스베이',origin:'Browns Bay Village, Auckland',least:['Browns Bay Village 인근 정류장에서 출발하는 AT 버스(예: 83 계열 운행 여부 확인)','Smales Farm 또는 Akoranga 등 계획기가 제시한 Busway 환승 지점에서 하차','Onewa Road/Northcote 방면 연결 버스로 환승해 센터 인근에서 하차'],fast:['Browns Bay에서 가까운 정류장과 출발시각을 설정','AT 결과 중 환승 대기시간을 포함한 총 소요시간이 가장 짧은 경로 비교','표시된 환승 지점·연결 버스 승차시각·센터 인근 하차 정류장 확인']},
+      mairangibay:{name:'마이랑이베이',origin:'Mairangi Bay, Auckland',least:['Mairangi Bay의 가까운 정류장에서 출발하는 AT 버스를 확인','83 등 연결편이 제시되면 Smales Farm/Akoranga 등 표시된 지점에서 하차·환승','Onewa Road/Northcote 방면 버스로 환승 후 센터 인근에서 하차'],fast:['Mairangi Bay의 정확한 출발 주소나 정류장을 입력','AT Journey Planner가 제시하는 버스·환승 조합 중 총 소요시간이 가장 짧은 결과 선택','환승 정류장, 다음 버스 출발시각, Onewa Road 하차 위치 확인']},
+      milford:{name:'밀포드',origin:'Milford Shops, Auckland',least:['Milford Shops 또는 출발지 인근 정류장에서 AT 버스 출발편 확인','AT 계획기가 제시하는 Akoranga/Smales Farm 등의 환승 지점까지 이동','Onewa Road/Northcote 방면 연결 버스로 갈아타고 센터 인근에서 하차'],fast:['Milford Shops와 정확한 출발 정류장을 설정','AT 결과에서 환승 대기 포함 총 이동시간이 가장 짧은 버스 또는 버스·기차 조합 확인','하차 정류장과 도보 구간까지 결과 화면에서 확인']},
+      takapuna:{name:'타카푸나',origin:'Takapuna Bus Station, Auckland',least:['Takapuna Bus Station 또는 가까운 정류장에서 Onewa Road 방향 AT 버스 직행편을 우선 확인','직행이 없으면 Akoranga 등 계획기가 표시하는 환승 정류장에서 연결 버스로 환승','Onewa Road/Northcote 인근 정류장에서 하차 후 도보'],fast:['Takapuna Bus Station을 출발지로 지정','직행 버스와 환승 경로 중 AT가 계산한 총 소요시간이 가장 짧은 결과 선택','노선번호, 승차시각, 환승 정류장, 목적지 인근 하차 정류장과 도보 확인']}
     };
-    const routeDetail = document.getElementById("route-detail");
-    const originButtons = document.querySelectorAll(".origin-btn");
-    const originMap = document.getElementById("btn-origin-map");
-    function renderRoute(key) {
-      const guide = routeGuides[key];
-      if (!guide) return;
-      routeDetail.innerHTML = "<div class=\"route-summary-line\">" + guide.title + "</div><ol class=\"route-steps\">" +
-        guide.steps.map((step) => "<li>" + step + "</li>").join("") + "</ol>";
-      if (originMap) {
-        if (key === "shuttle-in") {
-          originMap.href = "https://www.google.com/maps/dir/Glenfield,+Auckland/Albany,+Auckland/Browns+Bay,+Auckland/Mairangi+Bay,+Auckland/Milford,+Auckland/Takapuna,+Auckland/" + encodeURIComponent(destination);
-          originMap.textContent = "등원 셔틀 코스 구글맵";
-        } else if (key === "shuttle-out") {
-          originMap.href = "https://www.google.com/maps/dir/" + encodeURIComponent(destination) + "/Takapuna,+Auckland/Milford,+Auckland/Mairangi+Bay,+Auckland/Browns+Bay,+Auckland/Albany,+Auckland/Glenfield,+Auckland";
-          originMap.textContent = "귀가 셔틀 코스 구글맵";
-        } else {
-          originMap.href = "https://www.google.com/maps/dir/" + encodeURIComponent(guide.origin) + "/" + encodeURIComponent(destination);
-          originMap.textContent = "경로를 구글맵에서 보기";
-        }
-      }
+    const destination='Saint Aidans, 97 Onewa Road, Northcote, Auckland 0627';let currentArea='glenfield';let currentDirection='in';const routeBox=document.getElementById('transit-routes');const dateInput=document.getElementById('journey-date');const timeInput=document.getElementById('journey-time');const atLink=document.getElementById('at-planner-link');const googleLink=document.getElementById('google-route-link');
+    function nextMonday(){const today=new Date();const day=today.getDay();const add=(8-day)%7;today.setDate(today.getDate()+add);return today;}
+    function dateString(date){const y=date.getFullYear();const m=String(date.getMonth()+1).padStart(2,'0');const d=String(date.getDate()).padStart(2,'0');return `${y}-${m}-${d}`;}
+    dateInput.value=dateString(nextMonday());
+    function renderTransit(){const area=areas[currentArea];const goingIn=currentDirection==='in';const origin=goingIn?area.origin:destination;const target=goingIn?destination:area.origin;const first=goingIn?area.least:area.fast;const second=goingIn?area.fast:area.least;const firstTitle=goingIn?'최소 환승 우선':'최단 시간 우선';const secondTitle=goingIn?'최단 시간 우선':'최소 환승 우선';
+      routeBox.innerHTML=`<div class="route-summary-line">${area.name} ${goingIn?'→ 센터':'← 센터'} · ${goingIn?'센터로 올 때':'센터에서 귀가할 때'}</div><p><strong>출발:</strong> ${origin}<br><strong>목적지:</strong> ${target}<br><strong>조회 기준:</strong> ${dateInput.value} ${timeInput.value||'09:00'} · AT의 실제 운행 결과 확인</p><div class="route-option"><h4>① ${firstTitle}</h4><ol>${first.map(step=>`<li>${step}</li>`).join('')}</ol></div><div class="route-option"><h4>② ${secondTitle}</h4><ol>${second.map(step=>`<li>${step}</li>`).join('')}</ol></div><p class="schedule-note">위 내용은 경로 선택 가이드입니다. 정확한 노선번호와 각 정류장·역의 승차/환승 시각은 AT Journey Planner가 선택 날짜의 운행표를 기준으로 계산합니다. 출발일이 월요일인지, 날짜와 시각이 맞는지 확인한 뒤 결과를 확인하세요.</p>`;
+      googleLink.href='https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(origin)+'&destination='+encodeURIComponent(target)+'&travelmode=transit';
+      atLink.href='https://at.govt.nz/bus-train-ferry/journey-planner/';
     }
-    originButtons.forEach((btn) => btn.addEventListener("click", () => {
-      originButtons.forEach((item) => item.classList.remove("active"));
-      btn.classList.add("active");
-      renderRoute(btn.dataset.origin);
-    }));
-    renderRoute("shuttle-in");
+    document.querySelectorAll('.origin-btn').forEach(button=>button.addEventListener('click',()=>{document.querySelectorAll('.origin-btn').forEach(item=>item.classList.remove('active'));button.classList.add('active');currentArea=button.dataset.area;renderTransit();}));
+    document.querySelectorAll('.direction-btn').forEach(button=>button.addEventListener('click',()=>{document.querySelectorAll('.direction-btn').forEach(item=>item.classList.remove('active'));button.classList.add('active');currentDirection=button.dataset.direction;renderTransit();}));
+    dateInput.addEventListener('change',renderTransit);timeInput.addEventListener('change',renderTransit);renderTransit();
   </script>
 </body>
 </html>
