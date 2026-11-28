@@ -663,4 +663,114 @@
     const shuttleOutUrl = "https://www.google.com/maps/dir/97+Onewa+Road,+Northcote,+Auckland,+New+Zealand/Browns+Bay,+Auckland,+New+Zealand/Mairangi+Bay,+Auckland,+New+Zealand/Glenfield,+Auckland,+New+Zealand/data=!4m30!4m29!1m5!1m1!19sChIJ9dkMcVs4DW0R4j_7Ffz6lCI!2m2!1d174.7398409!2d-36.8102343!1m5!1m1!19sChIJxb1C4EQ6DW0R4LiiQ2HvAAU!2m2!1d174.7429872!2d-36.7167859!1m5!1m1!19sChIJ1f_ZuDw6DW0RcNyiQ2HvAAU!2m2!1d174.7538012!2d-36.7394186!1m5!1m1!19sChIJ3XfuNyk6DW0RgMaiQ2HvAAU!2m2!1d174.72087879999998!2d-36.7820205!2m3!6e0!7e2!8j1796045400!3e0?entry=gemini&utm_source=gemini&utm_campaign=gem-default";
     const glenfieldInUrl = "https://www.google.com/maps/dir/Glenfield,+Auckland,+New+Zealand/97+Onewa+Road,+Northcote,+Auckland,+New+Zealand/data=!4m18!4m17!1m5!1m1!19sChIJ3XfuNyk6DW0RgMaiQ2HvAAU!2m2!1d174.72087879999998!2d-36.7820205!1m5!1m1!19sChIJ9dkMcVs4DW0R4j_7Ffz6lCI!2m2!1d174.7398409!2d-36.8102343!2m3!6e1!7e2!8j1796034600!3e3?entry=gemini&utm_source=gemini&utm_campaign=gem-default";
     const brownsBayInUrl = "https://www.google.com/maps/dir/Browns+Bay,+Auckland,+New+Zealand/97+Onewa+Road,+Northcote,+Auckland,+New+Zealand/data=!4m18!4m17!1m5!1m1!19sChIJxb1C4EQ6DW0R4LiiQ2HvAAU!2m2!1d174.7429872!2d-36.7167859!1m5!1m1!19sChIJ9dkMcVs4DW0R4j_7Ffz6lCI!2m2!1d174.7398409!2d-36.8102343!2m3!6e1!7e2!8j1796034600!3e3?entry=gemini&utm_source=gemini&utm_campaign=gem-default";
-    const mairangiBayInUrl = "
+    const mairangiBayInUrl = "https://www.google.com/maps/dir/Mairangi+Bay,+Auckland,+New+Zealand/97+Onewa+Road,+Northcote,+Auckland,+New+Zealand/data=!4m18!4m17!1m5!1m1!19sChIJ1f_ZuDw6DW0RcNyiQ2HvAAU!2m2!1d174.7538012!2d-36.7394186!1m5!1m1!19sChIJ9dkMcVs4DW0R4j_7Ffz6lCI!2m2!1d174.7398409!2d-36.8102343!2m3!6e1!7e2!8j1796034600!3e3?entry=gemini&utm_source=gemini&utm_campaign=gem-default";
+    const albanyInUrl = "https://www.google.com/maps/dir/%EB%89%B4%EC%A7%88%EB%9E%9C%EB%93%9C,+%EC%98%A4%ED%81%B4%EB%9E%9C%EB%93%9C,+%EC%98%AC%EB%B2%84%EB%8B%88/97+Onewa+Road,+Northcote,+Auckland,+New+Zealand/data=!4m18!4m17!1m5!1m1!19sChIJO_3X8_E7DW0RALGiQ2HvAAU!2m2!1d174.697984!2d-36.7269389!1m5!1m1!19sChIJ9dkMcVs4DW0R4j_7Ffz6lCI!2m2!1d174.7398409!2d-36.8102343!2m3!6e1!7e2!8j1796034600!3e3?entry=gemini&utm_source=gemini&utm_campaign=gem-default";
+
+    const routeGuides = {
+      "shuttle-in": {
+        title: "등원 셔틀 · 글렌필드 → 브라운스 베이 → 마이랑기 베이 → 센터 (10:30 도착 기준)",
+        steps: [
+          "<strong>09:45경 — 글렌필드(Glenfield) 출발</strong>(약 24.6km · 주행 약 36분)",
+          "<strong>10:00경 — 브라운스 베이(Browns Bay) 경유</strong> → <strong>10:08경 — 마이랑기 베이(Mairangi Bay) 경유</strong>",
+          "<strong>10:30 — 센터(<code>97 Onewa Road, Northcote</code>) 도착</strong>"
+        ],
+        mapUrl: shuttleInUrl
+      },
+      "shuttle-out": {
+        title: "구간별 귀가 셔틀 · 센터(13:30 출발) → 브라운스 베이 → 마이랑기 베이 → 글렌필드",
+        steps: [
+          "<strong>13:30 — 센터(<code>97 Onewa Road, Northcote</code>) 출발</strong>(약 25.5km · 주행 약 35분)",
+          "<strong>13:52경 — 브라운스 베이(Browns Bay) 도착</strong> → <strong>13:58경 — 마이랑기 베이(Mairangi Bay) 도착</strong>",
+          "<strong>14:05경 — 글렌필드(Glenfield) 도착</strong>"
+        ],
+        mapUrl: shuttleOutUrl
+      },
+      glenfield: {
+        title: "글렌필드 버스 · 등원 10:30 도착 기준 / 귀가 13:30 이후 구간",
+        steps: [
+          "<strong>등원(약 15분 · 10:30 도착):</strong> 도보 1분 → <strong>95C 버스</strong> → <code>Onewa Road / Northcote College</code> 하차 후 도보 약 3분",
+          "<strong>귀가(약 13분 · 13:30 이후):</strong> 도보 4분 → <strong>95B 버스</strong> → 글렌필드 도착"
+        ],
+        mapUrl: glenfieldInUrl
+      },
+      brownsbay: {
+        title: "브라운스 베이 버스 · 등원 10:30 도착 기준 / 귀가 13:30 이후 구간",
+        steps: [
+          "<strong>등원(약 1시간 1분 · 10:30 도착):</strong> 도보 5분 → <strong>83 버스</strong> → 도보 3분 → <strong>94 버스</strong> 환승 → 도보 약 4분",
+          "<strong>귀가(약 55분 · 13:30 이후):</strong> 도보 3분 → <strong>94 버스</strong> → <strong>83 버스</strong> 환승 → 도보 5분 → 브라운스 베이"
+        ],
+        mapUrl: brownsBayInUrl
+      },
+      mairangibay: {
+        title: "마이랑기 베이 버스 · 등원 10:30 도착 기준 / 귀가 13:30 이후 구간",
+        steps: [
+          "<strong>등원(약 49분 · 10:30 도착):</strong> 도보 1분 → <strong>83 버스</strong> → 도보 1분 → <strong>95C 버스</strong> 환승 → 도보 약 3분",
+          "<strong>귀가(약 42분 · 13:30 이후):</strong> 도보 3분 → <strong>94 버스</strong> → <strong>83 버스</strong> 환승 → 도보 1분 → 마이랑기 베이"
+        ],
+        mapUrl: mairangiBayInUrl
+      },
+      "albany-takapuna": {
+        title: "알바니·타카푸나 버스 · 등원 10:30 센터 도착 기준",
+        steps: [
+          "<strong>알바니(약 41분 · 10:30 도착):</strong> 도보 4분 → <strong>917 버스</strong> → <strong>94 버스</strong> 환승 → 도보 약 3분",
+          "<strong>타카푸나(약 22분 · 10:30 도착):</strong> 도보 2분 → <strong>94 버스</strong> 탑승 → 도보 약 4분"
+        ],
+        mapUrl: albanyInUrl
+      }
+    };
+
+    const originButtons = document.querySelectorAll(".origin-btn");
+    const routeDetail = document.getElementById("route-detail");
+    const btnOriginMap = document.getElementById("btn-origin-map");
+
+    function renderOrigin(key) {
+      const info = routeGuides[key] || routeGuides["shuttle-in"];
+      if (routeDetail) {
+        routeDetail.innerHTML =
+          '<div class="route-summary-line">' + info.title + "</div>" +
+          '<ol class="route-steps">' +
+          info.steps.map((s) => "<li>" + s + "</li>").join("") +
+          "</ol>";
+      }
+      if (btnOriginMap) {
+        btnOriginMap.href = info.mapUrl;
+      }
+    }
+
+    originButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        originButtons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderOrigin(btn.getAttribute("data-origin"));
+      });
+    });
+
+    renderOrigin("shuttle-in");
+
+    const sarangbangForm = document.getElementById("sarangbang-form");
+    const formResult = document.getElementById("form-result");
+    if (sarangbangForm && formResult) {
+      sarangbangForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const name = document.getElementById("applicant-name").value.trim();
+        const phone = document.getElementById("applicant-phone").value.trim();
+        const type = document.getElementById("applicant-type").value;
+        const message = document.getElementById("applicant-message").value.trim();
+
+        formResult.style.display = "block";
+        formResult.innerHTML =
+          "<p><strong>입력 내용이 확인되었습니다.</strong> 실제 접수를 위해 아래 연락처로 전달해 주세요.</p>" +
+          "<p><strong>성함:</strong> " + name + " / <strong>연락처:</strong> " + phone + "</p>" +
+          "<p><strong>참여 구분:</strong> " + type + "</p>" +
+          (message ? "<p><strong>문의·전달 내용:</strong> " + message + "</p>" : "");
+      });
+    }
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js");
+      });
+    }
+  </script>
+</body>
+</html>
