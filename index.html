@@ -59,7 +59,7 @@
   </main>
   <footer class="site-footer">NZUCCC · 교회연합 · 뉴질랜드 노인 사랑방</footer>
   <script>
-    const RELAY_WEB_APP_URL="https://script.google.com/macros/s/AKfycbw2ARLvbkmwrbzMEYhhxYOtYsyYiXwfqvdsvJbV-bHqke87f7aprYkDBf64XIs-9slY/exec";
+    const RELAY_WEB_APP_URL="https://script.google.com/macros/s/AKfycbw-6lIQR9MC3I83pGca8I-BtsYmgnzNfuAZRlqxcDWlX8jDM_Lo8LOyz8KqGTAR9LWqoQ/exec";
     const imageOpen=document.getElementById('img-sarangbang-open');const imageMain=document.getElementById('img-sarangbang');if(imageOpen)imageOpen.src=encodeURI('./사랑방 오픈.jpg');if(imageMain)imageMain.src=encodeURI('./사랑방.jpg');
     const navButtons=document.querySelectorAll('.nav-btn');const sections=document.querySelectorAll('main .card');navButtons.forEach(button=>button.addEventListener('click',()=>{navButtons.forEach(item=>item.classList.remove('active'));button.classList.add('active');sections.forEach(section=>section.classList.toggle('is-hidden',button.dataset.target!=='all'&&section.id!==button.dataset.target));}));
     const form=document.getElementById('sarangbang-form');const resultBox=document.getElementById('form-result');const clean=value=>String(value||'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
