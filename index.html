@@ -4,78 +4,382 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>NZUCCC · 교회연합 · 뉴질랜드 노인 사랑방</title>
-  <meta name="theme-color" content="#1e3a8a" />
+  <meta name="theme-color" content="#1f3a60" />
   <link rel="manifest" href="./manifest.json" />
-  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
-  <link rel="apple-touch-icon" href="./icon-192.png" />
   <style>
+    :root {
+      --navy: #1f3a60;
+      --navy-dark: #162a46;
+      --accent: #2f5d50;
+      --accent-soft: #eef5f2;
+      --bg-page: #f5f7fa;
+      --bg-card: #ffffff;
+      --text-main: #1f242b;
+      --text-sub: #545d6a;
+      --border: #dfe5ee;
+      --radius: 12px;
+      --shadow: 0 4px 16px rgba(22, 42, 70, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
     body {
-      margin: 0;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: #f8fafc;
-      color: #0f172a;
-      line-height: 1.5;
+      font-family: "Pretendard", "Noto Sans KR", -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.65;
     }
-    header {
-      background: #1e3a8a;
+
+    .site-header {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-dark) 100%);
       color: #ffffff;
-      padding: 24px 20px;
+      padding: 28px 20px;
     }
-    header h1 {
-      margin: 0 0 6px;
+
+    .header-inner {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .site-brand {
       font-size: 1.6rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      margin-bottom: 4px;
     }
-    header p {
-      margin: 0;
-      opacity: 0.9;
+
+    .site-subtitle {
+      font-size: 1rem;
+      color: rgba(255, 255, 255, 0.9);
     }
-    main {
-      max-width: 720px;
-      margin: 24px auto;
+
+    .container {
+      max-width: 900px;
+      margin: 24px auto 48px;
       padding: 0 16px;
       display: grid;
-      gap: 16px;
+      gap: 20px;
     }
+
     .card {
-      background: #ffffff;
-      border: 1px solid #e2e8f0;
-      border-radius: 12px;
-      padding: 18px 20px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
     }
+
     .card h2 {
-      margin: 0 0 8px;
-      font-size: 1.15rem;
-      color: #1e3a8a;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--navy-dark);
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--bg-page);
     }
+
+    .card h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin: 16px 0 8px;
+    }
+
     .card p {
-      margin: 0;
+      color: var(--text-main);
+      margin-bottom: 10px;
+    }
+
+    .card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .bullet-list {
+      padding-left: 20px;
+      color: var(--text-main);
+    }
+
+    .bullet-list li {
+      margin-bottom: 8px;
+    }
+
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .photo-card {
+      background-color: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .photo-card img {
+      display: block;
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+    }
+
+    .photo-caption {
+      padding: 10px 14px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-sub);
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    .info-box {
+      background-color: var(--bg-page);
+      border-radius: 10px;
+      padding: 16px;
+    }
+
+    .info-label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .info-value {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .contact-box {
+      background-color: var(--accent-soft);
+      border: 1px solid #cfe2da;
+      border-radius: 10px;
+      padding: 18px;
+      margin-top: 12px;
+    }
+
+    .bus-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .bus-item {
+      background-color: var(--bg-page);
+      border-radius: 8px;
+      padding: 12px 16px;
+      font-size: 0.95rem;
+    }
+
+    .bus-item strong {
+      color: var(--navy-dark);
+    }
+
+    .map-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .btn-map {
+      display: inline-block;
+      background-color: var(--navy);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 10px 18px;
+      border-radius: 8px;
+    }
+
+    .btn-map:hover {
+      background-color: var(--navy-dark);
+    }
+
+    .map-frame-wrap {
+      margin-top: 16px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .map-frame-wrap iframe {
+      display: block;
+      width: 100%;
+      height: 340px;
+      border: 0;
+    }
+
+    .site-footer {
+      text-align: center;
+      color: var(--text-sub);
+      font-size: 0.88rem;
+      padding: 0 16px 32px;
+    }
+
+    @media (max-width: 600px) {
+      .site-brand {
+        font-size: 1.35rem;
+      }
+
+      .card {
+        padding: 18px;
+      }
     }
   </style>
 </head>
 <body>
-  <header>
-    <h1>NZUCCC</h1>
-    <p>교회연합 · 뉴질랜드 노인 사랑방</p>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="site-brand">NZUCCC</div>
+      <div class="site-subtitle">교회연합 · 뉴질랜드 노인 사랑방 (연합주간센터 · 주바라기 사랑방)</div>
+    </div>
   </header>
 
-  <main>
-    <section class="card">
-      <h2>사랑방 안내</h2>
-      <p>뉴질랜드 어르신들이 함께 모여 교제하고 따뜻한 시간을 나누는 사랑방 공간입니다.</p>
+  <main class="container">
+    <!-- 1. 사랑방 안내 -->
+    <section class="card" aria-labelledby="about-title">
+      <h2 id="about-title">사랑방 안내</h2>
+      <p>
+        뉴질랜드 어르신들이 함께 모여 교제하고 따뜻한 시간을 나누는 사랑방 공간입니다.
+        <strong>뉴질랜드 연합주간센터(연합 데이 프로그램)</strong>와 <strong>주바라기 사랑방</strong>은
+        치매(디멘시아)를 가지고 살아가는 어르신들과 그 가족, 지역 어르신들이 서로 돌보고
+        교제하며 정서적 안정과 기쁨을 나누는 연합 공동체입니다.
+      </p>
+      <ul class="bullet-list">
+        <li><strong>연합 데이 프로그램:</strong> 어르신들이 정기적으로 모여 교제하고 함께 참여하는 주간 돌봄·교제 모임</li>
+        <li><strong>어르신 및 가족 지원:</strong> 인지·정서 돌봄과 가족 간 소통·지지, 뉴질랜드 내 돌봄·복지 정보 안내</li>
+        <li><strong>교회연합 및 봉사 협력:</strong> 지역 교회와 봉사자가 함께 섬기는 따뜻한 나눔의 자리</li>
+      </ul>
+
+      <div class="photo-grid">
+        <figure class="photo-card">
+          <img id="img-sarangbang-open" alt="사랑방 오픈 모습" />
+          <figcaption class="photo-caption">사랑방 오픈</figcaption>
+        </figure>
+        <figure class="photo-card">
+          <img id="img-sarangbang" alt="사랑방 모임 모습" />
+          <figcaption class="photo-caption">사랑방</figcaption>
+        </figure>
+      </div>
     </section>
 
-    <section class="card">
-      <h2>모임 및 공지</h2>
-      <p>정기 모임 일정과 주요 공지 사항을 이곳에 안내해 주세요.</p>
+    <!-- 2. 모임 및 공지 -->
+    <section class="card" aria-labelledby="notice-title">
+      <h2 id="notice-title">모임 및 공지</h2>
+      <div class="info-grid">
+        <div class="info-box">
+          <span class="info-label">모임 일시</span>
+          <div class="info-value">매월 1·3째주 격주 월요일<br />오전 10:00 ~ 오후 2:00</div>
+        </div>
+        <div class="info-box">
+          <span class="info-label">모임 장소</span>
+          <div class="info-value">Saint Aidans<br />97 Onewa Road, Northcote, Auckland</div>
+        </div>
+        <div class="info-box">
+          <span class="info-label">참여 대상</span>
+          <div class="info-value">뉴질랜드 거주 한인 어르신 및 가족,<br />돌봄·봉사 희망자</div>
+        </div>
+      </div>
+
+      <h3>사전 문의 및 신청 안내</h3>
+      <p>
+        원활한 좌석·식사 준비와 돌봄·차량 지원 안내를 위해 참석 전 사전 문의 및 신청을 부탁드립니다.
+        공휴일 또는 계절 일정에 따라 모임 날짜가 조정될 수 있으니 방문 전 일정을 확인해 주세요.
+      </p>
     </section>
 
-    <section class="card">
-      <h2>문의</h2>
-      <p>참여 및 프로그램 문의는 운영진에게 연락해 주세요.</p>
+    <!-- 3. 문의 -->
+    <section class="card" aria-labelledby="contact-title">
+      <h2 id="contact-title">문의</h2>
+      <p>참여 신청 및 프로그램·봉사 문의는 아래 운영진에게 연락해 주세요.</p>
+      <div class="contact-box">
+        <p><strong>담당자:</strong> 최미경</p>
+        <p><strong>전화 / 문자:</strong> <a href="tel:0228508275">022-850-8275</a></p>
+        <p><strong>이메일:</strong> <a href="mailto:nzukpc@gmail.com">nzukpc@gmail.com</a></p>
+      </div>
+    </section>
+
+    <!-- 4. 버스로 오는 법 -->
+    <section class="card" aria-labelledby="bus-title">
+      <h2 id="bus-title">버스로 오는 법 (출발지별 안내)</h2>
+      <p>
+        월요일 오전 9:00 출발 기준 주요 출발지별 대중교통 안내입니다.
+        시간대와 요일에 따라 노선 및 환승 정보가 달라질 수 있으므로 AT(Auckland Transport) 실시간 안내와 함께 확인해 주세요.
+      </p>
+      <ul class="bus-list">
+        <li class="bus-item">
+          <strong>브리토마트에서 출발:</strong> 브리토마트(Waitematā)에서 도보 이동 후 <strong>97R 버스</strong> 탑승, 하차 후 도보 이동 (약 20분 소요)
+        </li>
+        <li class="bus-item">
+          <strong>글랜필드에서 출발:</strong> 글랜필드(Glenfield)에서 도보 이동 후 <strong>95C 버스</strong> 탑승, 하차 후 도보 이동 (약 14분 소요)
+        </li>
+        <li class="bus-item">
+          <strong>알바니에서 출발:</strong> 알바니(Albany)에서 도보 이동 후 <strong>917 버스</strong>, <strong>NX2 버스</strong>, <strong>94 버스</strong> 연계 이용 (약 1시간 1분 소요)
+        </li>
+        <li class="bus-item">
+          <strong>브라운스베이에서 출발:</strong> 브라운스베이(Browns Bay)에서 도보 이동 후 <strong>83 버스</strong>와 <strong>95C 버스</strong> 연계 이용 (약 55분 소요)
+        </li>
+        <li class="bus-item">
+          <strong>웨스트게이트에서 출발:</strong> 웨스트게이트(Westgate)에서 도보 이동 후 <strong>12 버스</strong>와 <strong>95C 버스</strong> 연계 이용 (약 1시간 5분 소요)
+        </li>
+        <li class="bus-item">
+          <strong>웨스트시티·핸더슨 역에서 출발:</strong> 핸더슨 역(Henderson Station)에서 이동 후 <strong>97R 버스</strong> 등 연계 이용 (약 1시간 6분 소요)
+        </li>
+      </ul>
+    </section>
+
+    <!-- 5. 구글 맵 -->
+    <section class="card" aria-labelledby="map-title">
+      <h2 id="map-title">구글 맵 위치 안내</h2>
+      <p>
+        모임 장소인 <strong>Saint Aidans</strong> (97 Onewa Road, Northcote, Auckland 0627) 위치입니다.
+      </p>
+      <div class="map-actions">
+        <a
+          class="btn-map"
+          href="https://www.google.com/maps/search/?api=1&amp;query=97+Onewa+Road,+Northcote,+Auckland"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          구글 맵에서 크게 보기
+        </a>
+      </div>
+      <div class="map-frame-wrap">
+        <iframe
+          title="97 Onewa Road, Northcote, Auckland 구글 지도"
+          src="https://www.google.com/maps?q=97+Onewa+Road,+Northcote,+Auckland&amp;output=embed"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+        ></iframe>
+      </div>
     </section>
   </main>
 
+  <footer class="site-footer">
+    NZUCCC · 교회연합 · 뉴질랜드 노인 사랑방
+  </footer>
+
   <script>
+    const openImg = document.getElementById("img-sarangbang-open");
+    const mainImg = document.getElementById("img-sarangbang");
+    if (openImg) openImg.src = encodeURI("./사랑방 오픈.jpg");
+    if (mainImg) mainImg.src = encodeURI("./사랑방.jpg");
+
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
         navigator.serviceWorker.register("./sw.js");
