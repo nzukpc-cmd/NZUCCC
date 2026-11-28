@@ -12,6 +12,8 @@
       --navy-dark: #162a46;
       --accent: #2f5d50;
       --accent-soft: #eef5f2;
+      --warn-soft: #fff8eb;
+      --warn-border: #f0cf8b;
       --bg-page: #f5f7fa;
       --bg-card: #ffffff;
       --text-main: #1f242b;
@@ -31,7 +33,8 @@
       font-family: "Pretendard", "Noto Sans KR", -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: var(--bg-page);
       color: var(--text-main);
-      line-height: 1.65;
+      line-height: 1.7;
+      font-size: 16px;
     }
 
     .site-header {
@@ -46,14 +49,14 @@
     }
 
     .site-brand {
-      font-size: 1.7rem;
+      font-size: 1.75rem;
       font-weight: 800;
       letter-spacing: 0.02em;
       margin-bottom: 4px;
     }
 
     .site-subtitle {
-      font-size: 1.02rem;
+      font-size: 1.04rem;
       color: rgba(255, 255, 255, 0.92);
     }
 
@@ -65,7 +68,7 @@
 
     .section-nav {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
       gap: 10px;
       background-color: var(--bg-card);
       border: 1px solid var(--border);
@@ -79,8 +82,8 @@
       color: var(--navy-dark);
       border: 2px solid transparent;
       border-radius: 10px;
-      padding: 12px 10px;
-      font-size: 1.02rem;
+      padding: 13px 10px;
+      font-size: 1.04rem;
       font-weight: 800;
       cursor: pointer;
       text-align: center;
@@ -120,7 +123,7 @@
     }
 
     .card h2 {
-      font-size: 1.3rem;
+      font-size: 1.35rem;
       font-weight: 800;
       color: var(--navy-dark);
       margin-bottom: 14px;
@@ -129,7 +132,7 @@
     }
 
     .card h3 {
-      font-size: 1.08rem;
+      font-size: 1.1rem;
       font-weight: 700;
       color: var(--accent);
       margin: 16px 0 8px;
@@ -176,7 +179,7 @@
 
     .photo-caption {
       padding: 10px 14px;
-      font-size: 0.94rem;
+      font-size: 0.96rem;
       font-weight: 700;
       color: var(--text-sub);
     }
@@ -196,14 +199,14 @@
 
     .info-label {
       display: block;
-      font-size: 0.86rem;
+      font-size: 0.88rem;
       font-weight: 700;
       color: var(--accent);
       margin-bottom: 6px;
     }
 
     .info-value {
-      font-size: 1rem;
+      font-size: 1.02rem;
       font-weight: 600;
       color: var(--text-main);
     }
@@ -215,7 +218,7 @@
       border-radius: 8px;
       background-color: #ffffff;
       color: var(--text-main);
-      font-size: 0.98rem;
+      font-size: 1rem;
       font-family: inherit;
     }
 
@@ -252,25 +255,71 @@
 
     .faq-a {
       color: var(--text-main);
-      font-size: 0.96rem;
+      font-size: 0.98rem;
     }
 
-    .bus-list {
-      list-style: none;
+    .origin-btn-grid {
       display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
       gap: 10px;
-      margin-top: 10px;
+      margin-top: 12px;
     }
 
-    .bus-item {
+    .origin-btn {
       background-color: var(--bg-page);
-      border-radius: 8px;
-      padding: 12px 16px;
-      font-size: 0.96rem;
+      color: var(--navy-dark);
+      border: 2px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 12px 10px;
+      font-size: 1.02rem;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s ease;
     }
 
-    .bus-item strong {
+    .origin-btn:hover {
+      background-color: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    .origin-btn.active {
+      background-color: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .route-detail-card {
+      background-color: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      margin-top: 14px;
+    }
+
+    .route-summary-line {
+      font-size: 1.08rem;
+      font-weight: 800;
       color: var(--navy-dark);
+      margin-bottom: 10px;
+    }
+
+    .route-steps {
+      padding-left: 20px;
+      margin-bottom: 12px;
+    }
+
+    .route-steps li {
+      margin-bottom: 8px;
+      font-size: 1rem;
+    }
+
+    .missed-box {
+      background-color: var(--warn-soft);
+      border: 1px solid var(--warn-border);
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin-top: 14px;
     }
 
     .map-actions {
@@ -286,7 +335,7 @@
       color: #ffffff;
       text-decoration: none;
       font-weight: 700;
-      font-size: 0.96rem;
+      font-size: 0.98rem;
       padding: 11px 18px;
       border-radius: 8px;
       border: 0;
@@ -314,13 +363,13 @@
     .site-footer {
       text-align: center;
       color: var(--text-sub);
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       padding: 0 16px 32px;
     }
 
     @media (max-width: 600px) {
       .site-brand {
-        font-size: 1.4rem;
+        font-size: 1.45rem;
       }
 
       .card {
@@ -497,40 +546,49 @@
 
     <!-- 5. 버스 및 구글 맵 -->
     <section id="sec-location" class="card is-hidden" aria-labelledby="bus-title">
-      <h2 id="bus-title">버스로 오는 법 및 구글 맵</h2>
+      <h2 id="bus-title">버스 타는 법 및 월요일 오전 10시 도착 시간표</h2>
       <p>
         모임 장소는 <strong>Saint Aidans</strong> (97 Onewa Road, Northcote, Auckland 0627)입니다.
-        월요일 오전 9:00 출발 기준 주요 출발지별 대중교통 안내이며, AT(Auckland Transport) 실시간 안내와 함께 확인해 주세요.
+        <strong>2026년 11월 30일(월) 오전 10:00 도착</strong> 기준 출발지 단추를 누르면 타는 법, 예상 탑승 시간, 중간 갈아타는 시간이 바로 나옵니다.
       </p>
-      <ul class="bus-list">
-        <li class="bus-item">
-          <strong>브리토마트에서 출발:</strong> 브리토마트(Waitematā)에서 도보 이동 후 <strong>97R 버스</strong> 탑승, 하차 후 도보 이동 (약 20분 소요)
-        </li>
-        <li class="bus-item">
-          <strong>글랜필드에서 출발:</strong> 글랜필드(Glenfield)에서 도보 이동 후 <strong>95C 버스</strong> 탑승, 하차 후 도보 이동 (약 14분 소요)
-        </li>
-        <li class="bus-item">
-          <strong>알바니에서 출발:</strong> 알바니(Albany)에서 도보 이동 후 <strong>917 버스</strong>, <strong>NX2 버스</strong>, <strong>94 버스</strong> 연계 이용 (약 1시간 1분 소요)
-        </li>
-        <li class="bus-item">
-          <strong>브라운스베이에서 출발:</strong> 브라운스베이(Browns Bay)에서 도보 이동 후 <strong>83 버스</strong>와 <strong>95C 버스</strong> 연계 이용 (약 55분 소요)
-        </li>
-        <li class="bus-item">
-          <strong>웨스트게이트에서 출발:</strong> 웨스트게이트(Westgate)에서 도보 이동 후 <strong>12 버스</strong>와 <strong>95C 버스</strong> 연계 이용 (약 1시간 5분 소요)
-        </li>
-        <li class="bus-item">
-          <strong>웨스트시티·핸더슨 역에서 출발:</strong> 핸더슨 역(Henderson Station)에서 이동 후 <strong>97R 버스</strong> 등 연계 이용 (약 1시간 6분 소요)
-        </li>
-      </ul>
+
+      <div class="origin-btn-grid" role="tablist" aria-label="출발지 선택">
+        <button type="button" class="origin-btn active" data-origin="britomart">브리토마트</button>
+        <button type="button" class="origin-btn" data-origin="glenfield">글랜필드</button>
+        <button type="button" class="origin-btn" data-origin="takapuna">타카푸나</button>
+        <button type="button" class="origin-btn" data-origin="albany">올버니</button>
+        <button type="button" class="origin-btn" data-origin="brownsbay">브라운스베이</button>
+        <button type="button" class="origin-btn" data-origin="henderson">핸더슨 역</button>
+      </div>
+
+      <div id="route-detail" class="route-detail-card" aria-live="polite"></div>
+
+      <div class="missed-box">
+        <h3>버스를 놓쳤을 때 조치 방법</h3>
+        <ul class="bullet-list">
+          <li><strong>무리하지 말고 대기:</strong> 정류장 옆 안전한 자리에서 숨을 고르며 다음 버스 도착 시각을 확인해 주세요.</li>
+          <li><strong>다음 버스·경로 확인:</strong> 아래 <strong>AT 버스 시간표 확인</strong>이나 <strong>구글 맵에서 크게 보기</strong>를 눌러 다음 버스·대체 노선을 확인하세요.</li>
+          <li><strong>운영진에게 연락:</strong> 도착이 늦어질 때는 담당자 <strong>최미경(<a href="tel:0228508275">022-850-8275</a>)</strong>에게 전화나 문자로 알려 주세요.</li>
+        </ul>
+      </div>
 
       <div class="map-actions">
         <a
+          id="btn-origin-map"
           class="btn-map"
-          href="https://www.google.com/maps/search/?api=1&amp;query=97+Onewa+Road,+Northcote,+Auckland"
+          href="https://www.google.com/maps/dir/%EB%B8%8C%EB%A6%AC%ED%86%A0%EB%A7%88%ED%8A%B8,+Britomart,+Te+Ara+Tahuhu,+Auckland+CBD,+Auckland,+New+Zealand/97+Onewa+Road,+Northcote,+Auckland,+New+Zealand/data=!4m18!4m17!1m5!1m1!19sChIJsRdro_5HDW0RpFmy0CRiKRE!2m2!1d174.76915!2d-36.844563199999996!1m5!1m1!19sChIJ9dkMcVs4DW0R4j_7Ffz6lCI!2m2!1d174.7398409!2d-36.8102343!2m3!6e1!7e2!8j1796032800!3e3?entry=gemini&utm_source=gemini&utm_campaign=gem-default"
           target="_blank"
           rel="noopener noreferrer"
         >
           구글 맵에서 크게 보기
+        </a>
+        <a
+          class="btn-map"
+          href="https://at.govt.nz/bus-train-ferry/timetables?route=97"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          AT 버스 시간표 확인
         </a>
       </div>
       <div class="map-frame-wrap">
@@ -572,6 +630,91 @@
         }
       });
     });
+
+    const routeGuides = {
+      britomart: {
+        title: "브리토마트 출발 · 오전 9:36경 출발 (약 24분 소요 · 갈아타기 없음)",
+        steps: [
+          "<strong>탑승 시간 및 노선:</strong> 오전 9:36경 집/출발지에서 나서 도보 7분 이동 후 <strong>95C 버스</strong>(또는 97R 연계)에 탑승합니다.",
+          "<strong>갈아타는 시간:</strong> 중간 갈아타기 없이 한 번에 이동합니다.",
+          "<strong>내릴 곳 및 도보:</strong> Onewa Road 인근 정류장에서 하차 후 도보 약 4분 이동하면 도착합니다."
+        ],
+        mapUrl: "https://www.google.com/maps/dir/%EB%B8%8C%EB%A6%AC%ED%86%A0%EB%A7%88%ED%8A%B8,+Britomart,+Te+Ara+Tahuhu,+Auckland+CBD,+Auckland,+New+Zealand/97+Onewa+Road,+Northcote,+Auckland,+New+Zealand/data=!4m18!4m17!1m5!1m1!19sChIJsRdro_5HDW0RpFmy0CRiKRE!2m2!1d174.76915!2d-36.844563199999996!1m5!1m1!19sChIJ9dkMcVs4DW0R4j_7Ffz6lCI!2m2!1d174.7398409!2d-36.8102343!2m3!6e1!7e2!8j1796032800!3e3?entry=gemini&utm_source=gemini&utm_campaign=gem-default"
+      },
+      glenfield: {
+        title: "글랜필드 출발 · 오전 9:45경 출발 (약 15분 소요 · 갈아타기 없음)",
+        steps: [
+          "<strong>탑승 시간 및 노선:</strong> 오전 9:45경 출발해 도보 1분 이동 후 <strong>95B 버스</strong>에 탑승합니다.",
+          "<strong>갈아타는 시간:</strong> 중간 갈아타기 없이 바로 이동합니다.",
+          "<strong>내릴 곳 및 도보:</strong> Onewa Road 인근 정류장에서 하차 후 도보 약 3분 이동하면 도착합니다."
+        ],
+        mapUrl: "https://www.google.com/maps/dir/Glenfield,+Auckland,+New+Zealand/97+Onewa+Road,+Northcote,+Auckland,+New+Zealand/data=!4m18!4m17!1m5!1m1!19sChIJ3XfuNyk6DW0RgMaiQ2HvAAU!2m2!1d174.72087879999998!2d-36.7820205!1m5!1m1!19sChIJ9dkMcVs4DW0R4j_7Ffz6lCI!2m2!1d174.7398409!2d-36.8102343!2m3!6e1!7e2!8j1796032800!3e3?entry=gemini&utm_source=gemini&utm_campaign=gem-default"
+      },
+      takapuna: {
+        title: "타카푸나 출발 · 오전 9:41경 출발 (약 19분 소요 · 갈아타기 없음)",
+        steps: [
+          "<strong>탑승 시간 및 노선:</strong> 오전 9:41경 출발해 도보 2분 이동 후 <strong>94 버스</strong>에 탑승합니다.",
+          "<strong>갈아타는 시간:</strong> 중간 갈아타기 없이 바로 이동합니다.",
+          "<strong>내릴 곳 및 도보:</strong> Northcote · Onewa Road 인근 하차 후 도보 약 4분 이동하면 도착합니다."
+        ],
+        mapUrl: "https://www.google.com/maps/dir/Takapuna,+Auckland,+New+Zealand/97+Onewa+Road,+Northcote,+Auckland,+New+Zealand/data=!4m18!4m17!1m5!1m1!19sChIJ4UqFFdA5DW0RAAijQ2HvAAU!2m2!1d174.7651224!2d-36.789859899999996!1m5!1m1!19sChIJ9dkMcVs4DW0R4j_7Ffz6lCI!2m2!1d174.7398409!2d-36.8102343!2m3!6e1!7e2!8j1796032800!3e3?entry=gemini&utm_source=gemini&utm_campaign=gem-default"
+      },
+      albany: {
+        title: "올버니 출발 · 오전 9:19경 출발 (약 41분 소요 · 1회 갈아타기)",
+        steps: [
+          "<strong>1차 탑승 시간:</strong> 오전 9:19경 출발해 도보 4분 이동 후 <strong>917 버스</strong>에 탑승합니다.",
+          "<strong>갈아타는 시간:</strong> 약 20~25분 이동 후 <strong>오전 9:40~9:45경</strong> 연계 정류장에서 <strong>94 버스</strong>로 갈아탑니다.",
+          "<strong>내릴 곳 및 도보:</strong> 94 버스 하차 후 도보 약 3분 이동하면 도착합니다."
+        ],
+        mapUrl: "https://www.google.com/maps/dir/%EB%89%B4%EC%A7%88%EB%9E%9C%EB%93%9C,+%EC%98%A4%ED%81%B4%EB%9E%9C%EB%93%9C,+%EC%98%AC%EB%B2%84%EB%8B%88/97+Onewa+Road,+Northcote,+Auckland,+New+Zealand/data=!4m18!4m17!1m5!1m1!19sChIJO_3X8_E7DW0RALGiQ2HvAAU!2m2!1d174.697984!2d-36.7269389!1m5!1m1!19sChIJ9dkMcVs4DW0R4j_7Ffz6lCI!2m2!1d174.7398409!2d-36.8102343!2m3!6e1!7e2!8j1796032800!3e3?entry=gemini&utm_source=gemini&utm_campaign=gem-default"
+      },
+      brownsbay: {
+        title: "브라운스베이 출발 · 오전 9:02경 출발 (약 58분 소요 · 2회 갈아타기)",
+        steps: [
+          "<strong>1차 탑승 시간:</strong> 오전 9:02경 출발해 도보 5분 이동 후 <strong>83 버스</strong>에 탑승합니다.",
+          "<strong>1차 갈아타는 시간:</strong> <strong>오전 9:15~9:25경</strong> 연계 정류장(도보 1분)에서 <strong>NX2 버스</strong>로 갈아탑니다.",
+          "<strong>2차 갈아타는 시간:</strong> <strong>오전 9:35~9:45경</strong> 연계 정류장(도보 1분)에서 <strong>94 버스</strong>로 갈아탄 뒤 하차 후 도보 4분 이동합니다."
+        ],
+        mapUrl: "https://www.google.com/maps/dir/Browns+Bay,+Auckland,+New+Zealand/97+Onewa+Road,+Northcote,+Auckland,+New+Zealand/data=!4m18!4m17!1m5!1m1!19sChIJxb1C4EQ6DW0R4LiiQ2HvAAU!2m2!1d174.7429872!2d-36.7167859!1m5!1m1!19sChIJ9dkMcVs4DW0R4j_7Ffz6lCI!2m2!1d174.7398409!2d-36.8102343!2m3!6e1!7e2!8j1796032800!3e3?entry=gemini&utm_source=gemini&utm_campaign=gem-default"
+      },
+      henderson: {
+        title: "핸더슨 역 출발 · 오전 8:54경 출발 (약 1시간 6분 소요 · 열차→버스 연계)",
+        steps: [
+          "<strong>1차 탑승 시간:</strong> 오전 8:54경 핸더슨 역에서 <strong>Western Line(E-W) 열차</strong>에 탑승합니다.",
+          "<strong>갈아타는 시간:</strong> 열차 이동 및 도보 6분 이동 후 <strong>오전 9:30~9:40경</strong> 정류장에서 <strong>97R 버스</strong>로 갈아탑니다.",
+          "<strong>내릴 곳 및 도보:</strong> 97R 버스 하차 후 도보 약 4분 이동하면 도착합니다."
+        ],
+        mapUrl: "https://www.google.com/maps/dir/Henderson/97+Onewa+Road,+Northcote,+Auckland,+New+Zealand/data=!4m18!4m17!1m5!1m1!19sChIJX5eCGLRBDW0RyzTkV0QH95E!2m2!1d174.6309225!2d-36.880946!1m5!1m1!19sChIJ9dkMcVs4DW0R4j_7Ffz6lCI!2m2!1d174.7398409!2d-36.8102343!2m3!6e1!7e2!8j1796032800!3e3?entry=gemini&utm_source=gemini&utm_campaign=gem-default"
+      }
+    };
+
+    const originButtons = document.querySelectorAll(".origin-btn");
+    const routeDetail = document.getElementById("route-detail");
+    const btnOriginMap = document.getElementById("btn-origin-map");
+
+    function renderOrigin(key) {
+      const info = routeGuides[key] || routeGuides.britomart;
+      if (routeDetail) {
+        routeDetail.innerHTML =
+          '<div class="route-summary-line">' + info.title + "</div>" +
+          '<ol class="route-steps">' +
+          info.steps.map((s) => "<li>" + s + "</li>").join("") +
+          "</ol>";
+      }
+      if (btnOriginMap) {
+        btnOriginMap.href = info.mapUrl;
+      }
+    }
+
+    originButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        originButtons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderOrigin(btn.getAttribute("data-origin"));
+      });
+    });
+
+    renderOrigin("britomart");
 
     const sarangbangForm = document.getElementById("sarangbang-form");
     const formResult = document.getElementById("form-result");
