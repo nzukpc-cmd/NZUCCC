@@ -260,7 +260,7 @@
 
     .origin-btn-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
       gap: 10px;
       margin-top: 12px;
     }
@@ -271,7 +271,7 @@
       border: 2px solid #cbd5e1;
       border-radius: 10px;
       padding: 12px 10px;
-      font-size: 1.02rem;
+      font-size: 1rem;
       font-weight: 800;
       cursor: pointer;
       font-family: inherit;
@@ -549,16 +549,16 @@
       <h2 id="bus-title">버스 타는 법 및 월요일 오전 10시 도착 시간표</h2>
       <p>
         모임 장소는 <strong>Saint Aidans</strong> (97 Onewa Road, Northcote, Auckland 0627)입니다.
-        <strong>2026년 11월 30일(월) 오전 10:00 도착</strong> 기준 출발지 단추를 누르면 타는 법, 예상 탑승 시간, 중간 갈아타는 시간이 바로 나옵니다.
+        <strong>2026년 11월 30일(월) 오전 10:00 도착</strong> 기준 각 출발지의 <strong>최소 환승 코스</strong>와 <strong>갈아타는 정류장 이름·시간</strong>을 확인하세요.
       </p>
 
       <div class="origin-btn-grid" role="tablist" aria-label="출발지 선택">
-        <button type="button" class="origin-btn active" data-origin="britomart">브리토마트</button>
-        <button type="button" class="origin-btn" data-origin="glenfield">글랜필드</button>
-        <button type="button" class="origin-btn" data-origin="takapuna">타카푸나</button>
-        <button type="button" class="origin-btn" data-origin="albany">올버니</button>
-        <button type="button" class="origin-btn" data-origin="brownsbay">브라운스베이</button>
-        <button type="button" class="origin-btn" data-origin="henderson">핸더슨 역</button>
+        <button type="button" class="origin-btn active" data-origin="britomart">브리토마트 (무환승 97B)</button>
+        <button type="button" class="origin-btn" data-origin="glenfield">글랜필드 (무환승 95C)</button>
+        <button type="button" class="origin-btn" data-origin="takapuna">타카푸나 (무환승 94)</button>
+        <button type="button" class="origin-btn" data-origin="albany">올버니 (최소 1회 환승)</button>
+        <button type="button" class="origin-btn" data-origin="brownsbay">브라운스베이 (최소 1회 환승)</button>
+        <button type="button" class="origin-btn" data-origin="henderson">핸더슨 역 (최소 1회 환승)</button>
       </div>
 
       <div id="route-detail" class="route-detail-card" aria-live="polite"></div>
@@ -566,8 +566,8 @@
       <div class="missed-box">
         <h3>버스를 놓쳤을 때 조치 방법</h3>
         <ul class="bullet-list">
-          <li><strong>무리하지 말고 대기:</strong> 정류장 옆 안전한 자리에서 숨을 고르며 다음 버스 도착 시각을 확인해 주세요.</li>
-          <li><strong>다음 버스·경로 확인:</strong> 아래 <strong>AT 버스 시간표 확인</strong>이나 <strong>구글 맵에서 크게 보기</strong>를 눌러 다음 버스·대체 노선을 확인하세요.</li>
+          <li><strong>환승 정류장에서 놓쳤을 때:</strong> 뛰지 마시고 정류장 옆 안전한 곳에 앉아 <strong>94 버스</strong>나 <strong>95C·97B·97R</strong> 다음 버스 도착 시간을 확인해 주세요.</li>
+          <li><strong>다음 버스·경로 확인:</strong> 아래 <strong>AT 버스 시간표 확인</strong>이나 <strong>구글 맵에서 크게 보기</strong>를 눌러 다음 버스를 확인하세요.</li>
           <li><strong>운영진에게 연락:</strong> 도착이 늦어질 때는 담당자 <strong>최미경(<a href="tel:0228508275">022-850-8275</a>)</strong>에게 전화나 문자로 알려 주세요.</li>
         </ul>
       </div>
@@ -633,56 +633,56 @@
 
     const routeGuides = {
       britomart: {
-        title: "브리토마트 출발 · 오전 9:36경 출발 (약 24분 소요 · 갈아타기 없음)",
+        title: "브리토마트 출발 · 최소 환승 없음 (오전 9:38경 출발 · 약 22분 소요)",
         steps: [
-          "<strong>탑승 시간 및 노선:</strong> 오전 9:36경 집/출발지에서 나서 도보 7분 이동 후 <strong>95C 버스</strong>(또는 97R 연계)에 탑승합니다.",
-          "<strong>갈아타는 시간:</strong> 중간 갈아타기 없이 한 번에 이동합니다.",
-          "<strong>내릴 곳 및 도보:</strong> Onewa Road 인근 정류장에서 하차 후 도보 약 4분 이동하면 도착합니다."
+          "<strong>탑승 시간 및 노선:</strong> 오전 9:38경 출발해 도보 7분 이동 후 <strong>오전 9:45경 97B 버스</strong> 탑승",
+          "<strong>갈아타는 정류장·시간:</strong> <strong>환승 없음</strong>(한 번에 이동)",
+          "<strong>내릴 정류장·도보:</strong> <strong>Onewa Road / Northcote College</strong> 정류장 하차 후 도보 약 4분"
         ],
         mapUrl: "https://www.google.com/maps/dir/%EB%B8%8C%EB%A6%AC%ED%86%A0%EB%A7%88%ED%8A%B8,+Britomart,+Te+Ara+Tahuhu,+Auckland+CBD,+Auckland,+New+Zealand/97+Onewa+Road,+Northcote,+Auckland,+New+Zealand/data=!4m18!4m17!1m5!1m1!19sChIJsRdro_5HDW0RpFmy0CRiKRE!2m2!1d174.76915!2d-36.844563199999996!1m5!1m1!19sChIJ9dkMcVs4DW0R4j_7Ffz6lCI!2m2!1d174.7398409!2d-36.8102343!2m3!6e1!7e2!8j1796032800!3e3?entry=gemini&utm_source=gemini&utm_campaign=gem-default"
       },
       glenfield: {
-        title: "글랜필드 출발 · 오전 9:45경 출발 (약 15분 소요 · 갈아타기 없음)",
+        title: "글랜필드 출발 · 최소 환승 없음 (오전 9:45경 출발 · 약 15분 소요)",
         steps: [
-          "<strong>탑승 시간 및 노선:</strong> 오전 9:45경 출발해 도보 1분 이동 후 <strong>95B 버스</strong>에 탑승합니다.",
-          "<strong>갈아타는 시간:</strong> 중간 갈아타기 없이 바로 이동합니다.",
-          "<strong>내릴 곳 및 도보:</strong> Onewa Road 인근 정류장에서 하차 후 도보 약 3분 이동하면 도착합니다."
+          "<strong>탑승 시간 및 노선:</strong> 오전 9:45경 출발해 도보 1분 이동 후 <strong>오전 9:46경 95C 버스</strong>(또는 95B) 탑승",
+          "<strong>갈아타는 정류장·시간:</strong> <strong>환승 없음</strong>(한 번에 이동)",
+          "<strong>내릴 정류장·도보:</strong> <strong>Onewa Road / Northcote College</strong> 정류장 하차 후 도보 약 3분"
         ],
         mapUrl: "https://www.google.com/maps/dir/Glenfield,+Auckland,+New+Zealand/97+Onewa+Road,+Northcote,+Auckland,+New+Zealand/data=!4m18!4m17!1m5!1m1!19sChIJ3XfuNyk6DW0RgMaiQ2HvAAU!2m2!1d174.72087879999998!2d-36.7820205!1m5!1m1!19sChIJ9dkMcVs4DW0R4j_7Ffz6lCI!2m2!1d174.7398409!2d-36.8102343!2m3!6e1!7e2!8j1796032800!3e3?entry=gemini&utm_source=gemini&utm_campaign=gem-default"
       },
       takapuna: {
-        title: "타카푸나 출발 · 오전 9:41경 출발 (약 19분 소요 · 갈아타기 없음)",
+        title: "타카푸나 출발 · 최소 환승 없음 (오전 9:38경 출발 · 약 22분 소요)",
         steps: [
-          "<strong>탑승 시간 및 노선:</strong> 오전 9:41경 출발해 도보 2분 이동 후 <strong>94 버스</strong>에 탑승합니다.",
-          "<strong>갈아타는 시간:</strong> 중간 갈아타기 없이 바로 이동합니다.",
-          "<strong>내릴 곳 및 도보:</strong> Northcote · Onewa Road 인근 하차 후 도보 약 4분 이동하면 도착합니다."
+          "<strong>탑승 시간 및 노선:</strong> 오전 9:38경 출발해 도보 2분 이동 후 <strong>오전 9:40경 94 버스</strong> 탑승",
+          "<strong>갈아타는 정류장·시간:</strong> <strong>환승 없음</strong>(한 번에 이동)",
+          "<strong>내릴 정류장·도보:</strong> <strong>Onewa Road / Northcote College</strong> 정류장 하차 후 도보 약 4분"
         ],
         mapUrl: "https://www.google.com/maps/dir/Takapuna,+Auckland,+New+Zealand/97+Onewa+Road,+Northcote,+Auckland,+New+Zealand/data=!4m18!4m17!1m5!1m1!19sChIJ4UqFFdA5DW0RAAijQ2HvAAU!2m2!1d174.7651224!2d-36.789859899999996!1m5!1m1!19sChIJ9dkMcVs4DW0R4j_7Ffz6lCI!2m2!1d174.7398409!2d-36.8102343!2m3!6e1!7e2!8j1796032800!3e3?entry=gemini&utm_source=gemini&utm_campaign=gem-default"
       },
       albany: {
-        title: "올버니 출발 · 오전 9:19경 출발 (약 41분 소요 · 1회 갈아타기)",
+        title: "올버니 출발 · 최소 1회 환승 (오전 9:22경 출발 · 약 38분 소요)",
         steps: [
-          "<strong>1차 탑승 시간:</strong> 오전 9:19경 출발해 도보 4분 이동 후 <strong>917 버스</strong>에 탑승합니다.",
-          "<strong>갈아타는 시간:</strong> 약 20~25분 이동 후 <strong>오전 9:40~9:45경</strong> 연계 정류장에서 <strong>94 버스</strong>로 갈아탑니다.",
-          "<strong>내릴 곳 및 도보:</strong> 94 버스 하차 후 도보 약 3분 이동하면 도착합니다."
+          "<strong>1차 탑승:</strong> 오전 9:22경 출발해 도보 4분 이동 후 <strong>오전 9:26경 917 버스</strong> 탑승",
+          "<strong>갈아타는 정류장·시간:</strong> <strong>Akoranga</strong> 또는 <strong>Smales Farm</strong> 정류장(<strong>오전 9:42~9:48경</strong>)에서 내려 <strong>94 버스</strong>로 환승",
+          "<strong>내릴 정류장·도보:</strong> <strong>Onewa Road / Northcote College</strong> 정류장 하차 후 도보 약 3분"
         ],
         mapUrl: "https://www.google.com/maps/dir/%EB%89%B4%EC%A7%88%EB%9E%9C%EB%93%9C,+%EC%98%A4%ED%81%B4%EB%9E%9C%EB%93%9C,+%EC%98%AC%EB%B2%84%EB%8B%88/97+Onewa+Road,+Northcote,+Auckland,+New+Zealand/data=!4m18!4m17!1m5!1m1!19sChIJO_3X8_E7DW0RALGiQ2HvAAU!2m2!1d174.697984!2d-36.7269389!1m5!1m1!19sChIJ9dkMcVs4DW0R4j_7Ffz6lCI!2m2!1d174.7398409!2d-36.8102343!2m3!6e1!7e2!8j1796032800!3e3?entry=gemini&utm_source=gemini&utm_campaign=gem-default"
       },
       brownsbay: {
-        title: "브라운스베이 출발 · 오전 9:02경 출발 (약 58분 소요 · 2회 갈아타기)",
+        title: "브라운스베이 출발 · 최소 1회 환승·두 번 만에 이동 (오전 9:09경 출발 · 약 51분 소요)",
         steps: [
-          "<strong>1차 탑승 시간:</strong> 오전 9:02경 출발해 도보 5분 이동 후 <strong>83 버스</strong>에 탑승합니다.",
-          "<strong>1차 갈아타는 시간:</strong> <strong>오전 9:15~9:25경</strong> 연계 정류장(도보 1분)에서 <strong>NX2 버스</strong>로 갈아탑니다.",
-          "<strong>2차 갈아타는 시간:</strong> <strong>오전 9:35~9:45경</strong> 연계 정류장(도보 1분)에서 <strong>94 버스</strong>로 갈아탄 뒤 하차 후 도보 4분 이동합니다."
+          "<strong>1차 탑승:</strong> 오전 9:09경 출발해 도보 5분 이동 후 <strong>오전 9:14경 83 버스</strong> 탑승",
+          "<strong>갈아타는 정류장·시간:</strong> <strong>Smales Farm</strong> 또는 <strong>Akoranga</strong> 정류장(도보 1분 연계, <strong>오전 9:28~9:38경</strong>)에서 내려 <strong>95C 버스</strong>(또는 94 버스)로 환승",
+          "<strong>내릴 정류장·도보:</strong> <strong>Onewa Road / Northcote College</strong> 정류장 하차 후 도보 약 3분"
         ],
         mapUrl: "https://www.google.com/maps/dir/Browns+Bay,+Auckland,+New+Zealand/97+Onewa+Road,+Northcote,+Auckland,+New+Zealand/data=!4m18!4m17!1m5!1m1!19sChIJxb1C4EQ6DW0R4LiiQ2HvAAU!2m2!1d174.7429872!2d-36.7167859!1m5!1m1!19sChIJ9dkMcVs4DW0R4j_7Ffz6lCI!2m2!1d174.7398409!2d-36.8102343!2m3!6e1!7e2!8j1796032800!3e3?entry=gemini&utm_source=gemini&utm_campaign=gem-default"
       },
       henderson: {
-        title: "핸더슨 역 출발 · 오전 8:54경 출발 (약 1시간 6분 소요 · 열차→버스 연계)",
+        title: "핸더슨 역 출발 · 최소 1회 환승·열차→버스 (오전 8:53경 출발 · 약 1시간 7분 소요)",
         steps: [
-          "<strong>1차 탑승 시간:</strong> 오전 8:54경 핸더슨 역에서 <strong>Western Line(E-W) 열차</strong>에 탑승합니다.",
-          "<strong>갈아타는 시간:</strong> 열차 이동 및 도보 6분 이동 후 <strong>오전 9:30~9:40경</strong> 정류장에서 <strong>97R 버스</strong>로 갈아탑니다.",
-          "<strong>내릴 곳 및 도보:</strong> 97R 버스 하차 후 도보 약 4분 이동하면 도착합니다."
+          "<strong>1차 탑승:</strong> <strong>오전 8:53경 Western Line(E-W) 열차</strong> 탑승",
+          "<strong>갈아타는 정류장·시간:</strong> 도심 <strong>Britomart / Lower Albert St</strong> 연계 정류장(도보 약 6분 이동, <strong>오전 9:32~9:40경</strong>)에서 <strong>97R 버스</strong>로 환승",
+          "<strong>내릴 정류장·도보:</strong> <strong>Onewa Road / Northcote College</strong> 정류장 하차 후 도보 약 4분"
         ],
         mapUrl: "https://www.google.com/maps/dir/Henderson/97+Onewa+Road,+Northcote,+Auckland,+New+Zealand/data=!4m18!4m17!1m5!1m1!19sChIJX5eCGLRBDW0RyzTkV0QH95E!2m2!1d174.6309225!2d-36.880946!1m5!1m1!19sChIJ9dkMcVs4DW0R4j_7Ffz6lCI!2m2!1d174.7398409!2d-36.8102343!2m3!6e1!7e2!8j1796032800!3e3?entry=gemini&utm_source=gemini&utm_campaign=gem-default"
       }
