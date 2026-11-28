@@ -46,20 +46,62 @@
     }
 
     .site-brand {
-      font-size: 1.6rem;
+      font-size: 1.7rem;
       font-weight: 800;
       letter-spacing: 0.02em;
       margin-bottom: 4px;
     }
 
     .site-subtitle {
-      font-size: 1rem;
-      color: rgba(255, 255, 255, 0.9);
+      font-size: 1.02rem;
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    .section-nav-wrap {
+      max-width: 900px;
+      margin: 18px auto 0;
+      padding: 0 16px;
+    }
+
+    .section-nav {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .nav-btn {
+      background-color: var(--bg-page);
+      color: var(--navy-dark);
+      border: 2px solid transparent;
+      border-radius: 10px;
+      padding: 12px 10px;
+      font-size: 1.02rem;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+
+    .nav-btn:hover {
+      background-color: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    .nav-btn.active {
+      background-color: var(--navy);
+      color: #ffffff;
+      border-color: var(--navy-dark);
     }
 
     .container {
       max-width: 900px;
-      margin: 24px auto 48px;
+      margin: 20px auto 48px;
       padding: 0 16px;
       display: grid;
       gap: 20px;
@@ -73,9 +115,13 @@
       box-shadow: var(--shadow);
     }
 
+    .card.is-hidden {
+      display: none;
+    }
+
     .card h2 {
-      font-size: 1.25rem;
-      font-weight: 700;
+      font-size: 1.3rem;
+      font-weight: 800;
       color: var(--navy-dark);
       margin-bottom: 14px;
       padding-bottom: 8px;
@@ -83,7 +129,7 @@
     }
 
     .card h3 {
-      font-size: 1.05rem;
+      font-size: 1.08rem;
       font-weight: 700;
       color: var(--accent);
       margin: 16px 0 8px;
@@ -130,8 +176,8 @@
 
     .photo-caption {
       padding: 10px 14px;
-      font-size: 0.92rem;
-      font-weight: 600;
+      font-size: 0.94rem;
+      font-weight: 700;
       color: var(--text-sub);
     }
 
@@ -150,16 +196,32 @@
 
     .info-label {
       display: block;
-      font-size: 0.82rem;
+      font-size: 0.86rem;
       font-weight: 700;
       color: var(--accent);
-      margin-bottom: 4px;
+      margin-bottom: 6px;
     }
 
     .info-value {
-      font-size: 0.98rem;
+      font-size: 1rem;
       font-weight: 600;
       color: var(--text-main);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background-color: #ffffff;
+      color: var(--text-main);
+      font-size: 0.98rem;
+      font-family: inherit;
+    }
+
+    textarea.form-control {
+      resize: vertical;
+      min-height: 96px;
     }
 
     .contact-box {
@@ -168,6 +230,29 @@
       border-radius: 10px;
       padding: 18px;
       margin-top: 12px;
+    }
+
+    .faq-list {
+      display: grid;
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .faq-item {
+      background-color: var(--bg-page);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+
+    .faq-q {
+      font-weight: 700;
+      color: var(--navy-dark);
+      margin-bottom: 4px;
+    }
+
+    .faq-a {
+      color: var(--text-main);
+      font-size: 0.96rem;
     }
 
     .bus-list {
@@ -181,7 +266,7 @@
       background-color: var(--bg-page);
       border-radius: 8px;
       padding: 12px 16px;
-      font-size: 0.95rem;
+      font-size: 0.96rem;
     }
 
     .bus-item strong {
@@ -200,10 +285,12 @@
       background-color: var(--navy);
       color: #ffffff;
       text-decoration: none;
-      font-weight: 600;
-      font-size: 0.95rem;
-      padding: 10px 18px;
+      font-weight: 700;
+      font-size: 0.96rem;
+      padding: 11px 18px;
       border-radius: 8px;
+      border: 0;
+      cursor: pointer;
     }
 
     .btn-map:hover {
@@ -233,7 +320,7 @@
 
     @media (max-width: 600px) {
       .site-brand {
-        font-size: 1.35rem;
+        font-size: 1.4rem;
       }
 
       .card {
@@ -250,9 +337,20 @@
     </div>
   </header>
 
+  <div class="section-nav-wrap">
+    <nav class="section-nav" aria-label="주요 섹션 선택">
+      <button type="button" class="nav-btn active" data-target="sec-about">사랑방 안내</button>
+      <button type="button" class="nav-btn" data-target="sec-notice">모임·준비물</button>
+      <button type="button" class="nav-btn" data-target="sec-apply">온라인 신청</button>
+      <button type="button" class="nav-btn" data-target="sec-contact">문의·FAQ</button>
+      <button type="button" class="nav-btn" data-target="sec-location">버스·구글맵</button>
+      <button type="button" class="nav-btn" data-target="all">전체 보기</button>
+    </nav>
+  </div>
+
   <main class="container">
     <!-- 1. 사랑방 안내 -->
-    <section class="card" aria-labelledby="about-title">
+    <section id="sec-about" class="card" aria-labelledby="about-title">
       <h2 id="about-title">사랑방 안내</h2>
       <p>
         뉴질랜드 어르신들이 함께 모여 교제하고 따뜻한 시간을 나누는 사랑방 공간입니다.
@@ -279,7 +377,7 @@
     </section>
 
     <!-- 2. 모임 및 공지 -->
-    <section class="card" aria-labelledby="notice-title">
+    <section id="sec-notice" class="card is-hidden" aria-labelledby="notice-title">
       <h2 id="notice-title">모임 및 공지</h2>
       <div class="info-grid">
         <div class="info-box">
@@ -296,30 +394,113 @@
         </div>
       </div>
 
-      <h3>사전 문의 및 신청 안내</h3>
+      <h3>사전 문의 및 방문 안내</h3>
       <p>
         원활한 좌석·식사 준비와 돌봄·차량 지원 안내를 위해 참석 전 사전 문의 및 신청을 부탁드립니다.
         공휴일 또는 계절 일정에 따라 모임 날짜가 조정될 수 있으니 방문 전 일정을 확인해 주세요.
       </p>
+      <ul class="bullet-list">
+        <li><strong>준비물 및 복장:</strong> 편안한 복장과 실내 이동에 편한 신발, 개인 물통 및 당일 필요한 상비약을 지참해 주세요.</li>
+        <li><strong>주차 및 현장 진입:</strong> 현장 주차 및 차량 하차(드롭오프) 동선은 방문 전 운영진에게 문의하시면 자세히 안내해 드립니다.</li>
+      </ul>
     </section>
 
-    <!-- 3. 문의 -->
-    <section class="card" aria-labelledby="contact-title">
-      <h2 id="contact-title">문의</h2>
+    <!-- 3. 사랑방 참가 문의 및 온라인 신청 -->
+    <section id="sec-apply" class="card is-hidden" aria-labelledby="apply-title">
+      <h2 id="apply-title">사랑방 참가 문의 및 온라인 신청</h2>
+      <p>
+        참여 신청이나 궁금한 점을 입력해 주세요. 입력하신 내용을 화면에서 바로 확인하실 수 있으며,
+        빠른 접수를 원하시면 아래 연락처로 전화·문자 또는 이메일을 보내 주세요.
+      </p>
+
+      <form id="sarangbang-form">
+        <div class="info-grid">
+          <div class="info-box">
+            <label for="applicant-name" class="info-label">성함 *</label>
+            <input
+              id="applicant-name"
+              name="name"
+              type="text"
+              required
+              placeholder="예: 홍길동"
+              class="form-control"
+            />
+          </div>
+
+          <div class="info-box">
+            <label for="applicant-phone" class="info-label">연락처 *</label>
+            <input
+              id="applicant-phone"
+              name="phone"
+              type="tel"
+              required
+              placeholder="예: 021-000-0000"
+              class="form-control"
+            />
+          </div>
+
+          <div class="info-box">
+            <label for="applicant-type" class="info-label">참여 구분</label>
+            <select id="applicant-type" name="type" class="form-control">
+              <option value="어르신 참여">어르신 참여</option>
+              <option value="가족 함께 참여">가족 함께 참여</option>
+              <option value="봉사자 지원">봉사자 지원</option>
+              <option value="일반 문의">일반 문의</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="info-box" style="margin-top: 14px;">
+          <label for="applicant-message" class="info-label">참가 희망 일정 및 문의 내용</label>
+          <textarea
+            id="applicant-message"
+            name="message"
+            placeholder="참여 희망 날짜, 차량 지원 필요 여부, 식사 참고사항이나 문의 내용을 적어 주세요."
+            class="form-control"
+          ></textarea>
+        </div>
+
+        <div class="map-actions">
+          <button type="submit" class="btn-map">신청 내용 확인하기</button>
+        </div>
+      </form>
+
+      <div id="form-result" class="contact-box" style="display: none;"></div>
+    </section>
+
+    <!-- 4. 문의 및 FAQ -->
+    <section id="sec-contact" class="card is-hidden" aria-labelledby="contact-title">
+      <h2 id="contact-title">문의 및 자주 묻는 질문</h2>
       <p>참여 신청 및 프로그램·봉사 문의는 아래 운영진에게 연락해 주세요.</p>
       <div class="contact-box">
         <p><strong>담당자:</strong> 최미경</p>
         <p><strong>전화 / 문자:</strong> <a href="tel:0228508275">022-850-8275</a></p>
         <p><strong>이메일:</strong> <a href="mailto:nzukpc@gmail.com">nzukpc@gmail.com</a></p>
       </div>
+
+      <h3>자주 묻는 질문</h3>
+      <div class="faq-list">
+        <div class="faq-item">
+          <div class="faq-q">Q. 처음 방문할 때도 미리 연락해야 하나요?</div>
+          <div class="faq-a">네, 좌석과 다과·식사 준비 및 돌봄 안내를 위해 방문 전 사전 연락을 부탁드립니다.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Q. 가족이나 보호자도 함께 갈 수 있나요?</div>
+          <div class="faq-a">네, 어르신과 함께 오시는 가족·보호자분들의 참여와 교제, 돌봄 정보 나눔도 환영합니다.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Q. 봉사자로 참여하려면 어떻게 하나요?</div>
+          <div class="faq-a">위 '온라인 신청'에서 봉사자 지원을 선택하시거나 담당자(최미경, 022-850-8275)에게 문의해 주세요.</div>
+        </div>
+      </div>
     </section>
 
-    <!-- 4. 버스로 오는 법 -->
-    <section class="card" aria-labelledby="bus-title">
-      <h2 id="bus-title">버스로 오는 법 (출발지별 안내)</h2>
+    <!-- 5. 버스 및 구글 맵 -->
+    <section id="sec-location" class="card is-hidden" aria-labelledby="bus-title">
+      <h2 id="bus-title">버스로 오는 법 및 구글 맵</h2>
       <p>
-        월요일 오전 9:00 출발 기준 주요 출발지별 대중교통 안내입니다.
-        시간대와 요일에 따라 노선 및 환승 정보가 달라질 수 있으므로 AT(Auckland Transport) 실시간 안내와 함께 확인해 주세요.
+        모임 장소는 <strong>Saint Aidans</strong> (97 Onewa Road, Northcote, Auckland 0627)입니다.
+        월요일 오전 9:00 출발 기준 주요 출발지별 대중교통 안내이며, AT(Auckland Transport) 실시간 안내와 함께 확인해 주세요.
       </p>
       <ul class="bus-list">
         <li class="bus-item">
@@ -341,14 +522,7 @@
           <strong>웨스트시티·핸더슨 역에서 출발:</strong> 핸더슨 역(Henderson Station)에서 이동 후 <strong>97R 버스</strong> 등 연계 이용 (약 1시간 6분 소요)
         </li>
       </ul>
-    </section>
 
-    <!-- 5. 구글 맵 -->
-    <section class="card" aria-labelledby="map-title">
-      <h2 id="map-title">구글 맵 위치 안내</h2>
-      <p>
-        모임 장소인 <strong>Saint Aidans</strong> (97 Onewa Road, Northcote, Auckland 0627) 위치입니다.
-      </p>
       <div class="map-actions">
         <a
           class="btn-map"
@@ -379,6 +553,44 @@
     const mainImg = document.getElementById("img-sarangbang");
     if (openImg) openImg.src = encodeURI("./사랑방 오픈.jpg");
     if (mainImg) mainImg.src = encodeURI("./사랑방.jpg");
+
+    const navButtons = document.querySelectorAll(".nav-btn");
+    const sections = document.querySelectorAll("main .card");
+
+    navButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.getAttribute("data-target");
+        navButtons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+
+        if (target === "all") {
+          sections.forEach((sec) => sec.classList.remove("is-hidden"));
+        } else {
+          sections.forEach((sec) => {
+            sec.classList.toggle("is-hidden", sec.id !== target);
+          });
+        }
+      });
+    });
+
+    const sarangbangForm = document.getElementById("sarangbang-form");
+    const formResult = document.getElementById("form-result");
+    if (sarangbangForm && formResult) {
+      sarangbangForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const name = document.getElementById("applicant-name").value.trim();
+        const phone = document.getElementById("applicant-phone").value.trim();
+        const type = document.getElementById("applicant-type").value;
+        const message = document.getElementById("applicant-message").value.trim();
+
+        formResult.style.display = "block";
+        formResult.innerHTML =
+          "<p><strong>입력 내용이 확인되었습니다.</strong> 실제 접수를 위해 아래 연락처로 전달해 주세요.</p>" +
+          "<p><strong>성함:</strong> " + name + " / <strong>연락처:</strong> " + phone + "</p>" +
+          "<p><strong>참여 구분:</strong> " + type + "</p>" +
+          (message ? "<p><strong>문의·전달 내용:</strong> " + message + "</p>" : "");
+      });
+    }
 
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
