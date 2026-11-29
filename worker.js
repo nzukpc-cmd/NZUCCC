@@ -1,4 +1,4 @@
-const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxtHVvNRA4h5KKOrhu60aRqNIJOHLses3r3IXF_ELAZ7Nym9T4i18k9Fakb0SR1gjfQNA/exec";
+const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxaXvM1ilR1BGyCjQh7Lj97fY86FA866Yo3QU5phtKduPchi1tJ8xGWeLPqW1n-yNNH9w/exec";
 const ALLOWED_ORIGIN = "https://nzukpc-cmd.github.io";
 const MAX_BODY_BYTES = 10_000;
 
